@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Banco Jn — El banco digital que trabaja para ti. Cuentas de ahorro, tarjetas, creditos y transferencias al instante." />
+  <meta name="keywords" content="banco digital, cuenta de ahorro, tarjeta credito, transferencias, fintech Colombia" />
+  <meta property="og:title" content="Banco Jn — Finanzas sin fronteras" />
+  <title>Banco Jn — Finanzas sin fronteras</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink: #0A0A14; --ink-soft: #1C1C2E; --white: #FFFFFF;
+      --accent: #C8F135; --accent-dark: #9EC019; --accent-glow: rgba(200,241,53,0.15);
+      --teal: #00D4A8; --coral: #FF6B4A;
+      --text-on-dark: #F0EFE8; --text-muted: rgba(240,239,232,0.55);
+      --border: rgba(255,255,255,0.08);
+      --r-sm: 8px; --r-md: 14px; --r-lg: 22px; --r-xl: 32px;
+      --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
+    }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: "DM Sans", sans-serif; font-size: 1rem; line-height: 1.6; background: var(--ink); color: var(--text-on-dark); overflow-x: hidden; }
+
+    /* HIGH CONTRAST */
+    body.hc { --ink:#000; --ink-soft:#111; --accent:#FFFF00; --accent-dark:#CCCC00; --accent-glow:rgba(255,255,0,.2); --teal:#00FFCC; --coral:#FF4400; --text-on-dark:#FFF; --text-muted:rgba(255,255,255,.85); --border:rgba(255,255,255,.4); }
+    body.hc .nav, body.hc footer { background:#000 !important; border-color:#FFFF00 !important; }
+    body.hc .product-card, body.hc .dash-widget, body.hc .mini-card, body.hc .balance-card, body.hc .auth-card, body.hc .support-card { border:2px solid #FFFF00 !important; background:#111 !important; }
+    body.hc .btn-accent { background:#FFFF00 !important; color:#000 !important; }
+    body.hc .form-input, body.hc .form-textarea, body.hc .form-select, body.hc .faq-question { color:#fff !important; border-color:rgba(255,255,255,.5) !important; }
+    body.hc .dash-sidebar { background:#111 !important; border-right:2px solid #FFFF00 !important; }
+    body.hc .dash-nav-item { color:#fff !important; }
+    body.hc .dash-nav-item.active { background:rgba(255,255,0,.2) !important; color:#FFFF00 !important; }
+
+    /* A11Y TOOLBAR */
+    .a11y-bar { position:fixed; right:0; top:50%; transform:translateY(-50%); z-index:9999; display:flex; flex-direction:column; background:#1A3A6B; border-radius:14px 0 0 14px; box-shadow:-4px 0 24px rgba(0,0,0,.4); overflow:hidden; border:1px solid rgba(255,255,255,.12); border-right:none; }
+    .a11y-tag { writing-mode:vertical-rl; font-size:9px; color:rgba(255,255,255,.35); letter-spacing:1.5px; text-transform:uppercase; padding:12px 0; border-bottom:1px solid rgba(255,255,255,.1); text-align:center; font-family:"Syne",sans-serif; font-weight:700; }
+    .a11y-btn { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; width:56px; height:58px; background:transparent; border:none; border-bottom:1px solid rgba(255,255,255,.08); color:#fff; cursor:pointer; font-family:"DM Sans",sans-serif; font-size:9px; font-weight:500; transition:background .18s; padding:6px 4px; text-align:center; line-height:1.2; }
+    .a11y-btn:last-child { border-bottom:none; }
+    .a11y-btn:hover { background:rgba(255,255,255,.12); }
+    .a11y-btn.on { background:rgba(255,255,0,.18); }
+    .a11y-ico { font-size:19px; line-height:1; }
+
+    /* SCROLL TOP */
+    #scroll-top { position:fixed; bottom:32px; right:72px; z-index:9998; width:48px; height:48px; border-radius:50%; background:var(--accent); color:#0A0A14; border:none; font-size:22px; font-weight:900; cursor:pointer !important; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 24px rgba(200,241,53,.45); transition:opacity .3s ease, transform .3s ease; opacity:0; pointer-events:none !important; transform:translateY(20px); line-height:1; user-select:none; -webkit-user-select:none; }
+    #scroll-top.show { opacity:1 !important; pointer-events:all !important; transform:translateY(0) !important; }
+    #scroll-top:hover { background:#9EC019; transform:translateY(-3px) !important; box-shadow:0 8px 28px rgba(200,241,53,.6); }
+    #scroll-top:active { transform:scale(.92) !important; }
+
+    /* VIEWS */
+    .view { display:none; min-height:100vh; }
+    .view.active { display:block; }
+    #view-login.active, #view-register.active { display:flex; align-items:center; justify-content:center; }
+    #view-dashboard.active { display:flex; }
+
+    /* NAV */
+    .nav { position:fixed; top:0; left:0; right:0; z-index:500; display:flex; align-items:center; justify-content:space-between; padding:0 5vw; height:68px; background:rgba(10,10,20,.88); backdrop-filter:blur(18px); border-bottom:1px solid var(--border); }
+    .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; cursor:pointer; }
+    .logo-text { font-family:"Syne",sans-serif; font-weight:800; font-size:22px; color:var(--white); letter-spacing:-.5px; }
+    .logo-text span { color:var(--accent); }
+    .nav-links { display:flex; align-items:center; gap:32px; list-style:none; }
+    .nav-links a { color:var(--text-muted); text-decoration:none; font-size:14px; font-weight:500; transition:color var(--transition); }
+    .nav-links a:hover { color:var(--white); }
+    .nav-actions { display:flex; align-items:center; gap:12px; }
+
+    /* BUTTONS */
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 22px; border-radius:var(--r-sm); font-family:"DM Sans",sans-serif; font-size:14px; font-weight:500; cursor:pointer; transition:all var(--transition); text-decoration:none; border:none; }
+    .btn:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+    .btn-ghost { background:transparent; border:1px solid var(--border); color:var(--text-on-dark); }
+    .btn-ghost:hover { border-color:rgba(255,255,255,.25); background:rgba(255,255,255,.05); }
+    .btn-accent { background:var(--accent); color:var(--ink); font-weight:600; }
+    .btn-accent:hover { background:var(--accent-dark); transform:translateY(-1px); }
+    .btn-lg { padding:16px 32px; font-size:16px; border-radius:var(--r-md); }
+    .btn-outline { background:transparent; border:1.5px solid var(--accent); color:var(--accent); }
+    .btn-outline:hover { background:var(--accent-glow); }
+    .btn-full { width:100%; justify-content:center; padding:14px 24px; font-size:15px; }
+
+    /* HERO */
+    .hero { padding:140px 5vw 80px; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; min-height:100vh; position:relative; overflow:hidden; }
+    .hero::before { content:""; position:absolute; top:-200px; right:-200px; width:600px; height:600px; background:radial-gradient(circle, rgba(200,241,53,.08) 0%, transparent 70%); pointer-events:none; }
+    .hero-eyebrow { display:inline-flex; align-items:center; gap:8px; background:var(--accent-glow); border:1px solid rgba(200,241,53,.25); border-radius:100px; padding:6px 16px; font-size:13px; font-weight:500; color:var(--accent); margin-bottom:28px; }
+    .pulse-dot { width:6px; height:6px; border-radius:50%; background:var(--accent); animation:pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+    .hero-title { font-family:"Syne",sans-serif; font-size:clamp(2.4rem,4.5vw,4rem); font-weight:800; line-height:1.1; letter-spacing:-1.5px; color:var(--white); margin-bottom:24px; }
+    .hero-title em { font-style:normal; color:var(--accent); }
+    .hero-sub { font-size:1.05rem; color:var(--text-muted); line-height:1.7; max-width:460px; margin-bottom:40px; }
+    .hero-cta { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:56px; }
+    .hero-stats { display:flex; gap:40px; }
+    .stat-num { font-family:"Syne",sans-serif; font-size:1.6rem; font-weight:700; color:var(--white); }
+    .stat-label { font-size:12px; color:var(--text-muted); margin-top:2px; }
+
+    /* PHONE */
+    .hero-visual { position:relative; display:flex; justify-content:center; align-items:center; }
+    .phone { width:280px; background:#141420; border-radius:38px; border:2px solid rgba(255,255,255,.1); padding:20px 18px; box-shadow:0 40px 120px rgba(0,0,0,.5); }
+    .phone-notch { width:80px; height:8px; background:#0A0A14; border-radius:0 0 10px 10px; margin:0 auto 18px; }
+    .ph-balance { background:linear-gradient(135deg,#1E1E30,#252540); border-radius:20px; padding:20px; border:1px solid rgba(255,255,255,.07); margin-bottom:14px; }
+    .ph-bal-label { font-size:11px; color:rgba(255,255,255,.45); margin-bottom:4px; }
+    .ph-bal-amt { font-family:"Syne",sans-serif; font-size:1.6rem; font-weight:700; color:var(--white); }
+    .ph-bal-amt span { color:var(--accent); }
+    .ph-row { display:flex; justify-content:space-between; font-size:11px; margin-top:10px; }
+    .ph-row-l { color:rgba(255,255,255,.4); }
+    .ph-row-v { color:rgba(255,255,255,.75); }
+    .ph-actions { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:14px; }
+    .ph-act { background:rgba(255,255,255,.05); border-radius:12px; padding:10px 4px; text-align:center; font-size:9px; color:rgba(255,255,255,.5); }
+    .ph-act-icon { font-size:18px; margin-bottom:4px; }
+    .ph-tx { background:rgba(255,255,255,.03); border-radius:14px; padding:12px; }
+    .ph-tx-title { font-size:10px; color:rgba(255,255,255,.3); margin-bottom:10px; text-transform:uppercase; letter-spacing:.5px; }
+    .ph-tx-item { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+    .ph-tx-name { font-size:11px; color:rgba(255,255,255,.7); }
+    .ph-tx-date { font-size:9px; color:rgba(255,255,255,.3); }
+    .ph-tx-amt { font-size:11px; font-weight:600; }
+    .ph-tx-amt.n { color:#FF6B6B; } .ph-tx-amt.p { color:var(--teal); }
+    .phone-glow { position:absolute; bottom:-60px; left:50%; transform:translateX(-50%); width:200px; height:200px; background:radial-gradient(circle, rgba(200,241,53,.15) 0%, transparent 70%); pointer-events:none; }
+
+    /* SECTIONS */
+    section { padding:96px 5vw; }
+    .eyebrow { display:inline-block; font-size:12px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--accent); margin-bottom:16px; }
+    .sec-title { font-family:"Syne",sans-serif; font-size:clamp(1.8rem,3vw,2.8rem); font-weight:800; line-height:1.15; letter-spacing:-1px; color:var(--white); margin-bottom:20px; }
+    .sec-sub { font-size:1rem; color:var(--text-muted); max-width:540px; line-height:1.7; }
+
+    /* TABS */
+    .tabs-nav { display:flex; gap:4px; background:rgba(255,255,255,.04); border:1px solid var(--border); border-radius:var(--r-md); padding:5px; width:fit-content; margin-bottom:48px; margin-top:56px; }
+    .tab-btn { padding:10px 28px; border-radius:var(--r-sm); font-size:14px; font-weight:500; border:none; cursor:pointer; transition:all var(--transition); background:transparent; color:var(--text-muted); font-family:"DM Sans",sans-serif; }
+    .tab-btn.active { background:var(--accent); color:var(--ink); font-weight:600; }
+    .tab-panel { display:none; }
+    .tab-panel.active { display:block; }
+
+    /* PRODUCT CARDS */
+    .product-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+    .product-card { background:rgba(255,255,255,.04); border:1px solid var(--border); border-radius:var(--r-lg); padding:28px; transition:all var(--transition); position:relative; overflow:hidden; }
+    .product-card::before { content:""; position:absolute; top:0; left:0; right:0; height:2px; background:var(--accent); opacity:0; transition:opacity var(--transition); }
+    .product-card:hover { border-color:rgba(200,241,53,.2); background:rgba(255,255,255,.06); transform:translateY(-3px); }
+    .product-card:hover::before { opacity:1; }
+    .p-icon { width:48px; height:48px; border-radius:var(--r-sm); display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:20px; }
+    .p-icon.g { background:rgba(0,212,168,.12); } .p-icon.y { background:var(--accent-glow); } .p-icon.p { background:rgba(160,120,255,.12); }
+    .p-title { font-family:"Syne",sans-serif; font-size:1.05rem; font-weight:700; color:var(--white); margin-bottom:10px; }
+    .p-desc { font-size:13.5px; color:var(--text-muted); line-height:1.65; margin-bottom:18px; }
+    .p-tag { font-size:12px; color:var(--accent); }
+
+    /* BENEFITS */
+    .benefits-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:2px; margin-top:48px; }
+    .benefit-item { background:rgba(255,255,255,.03); padding:28px 24px; border:1px solid var(--border); }
+    .benefit-item:first-child { border-radius:var(--r-md) 0 0 var(--r-md); } .benefit-item:last-child { border-radius:0 var(--r-md) var(--r-md) 0; }
+    .benefit-num { font-family:"Syne",sans-serif; font-size:2rem; font-weight:800; color:var(--accent); }
+    .benefit-label { font-size:13px; color:var(--text-muted); margin-top:4px; }
+
+    /* ABOUT */
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+    .about-visual { background:rgba(255,255,255,.03); border:1px solid var(--border); border-radius:var(--r-xl); padding:40px; height:400px; display:flex; flex-direction:column; justify-content:space-between; }
+    .about-metric { font-family:"Syne",sans-serif; font-size:3.5rem; font-weight:800; color:var(--white); line-height:1; margin-top:24px; }
+    .about-metric span { color:var(--accent); }
+    .about-pillars { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .about-pillar { background:rgba(255,255,255,.03); border:1px solid var(--border); border-radius:var(--r-md); padding:18px; font-size:13px; color:var(--text-muted); }
+    .about-pillar strong { display:block; font-weight:600; color:var(--white); margin-bottom:4px; font-size:14px; }
+
+    /* FAQ */
+    .faq-list { max-width:740px; margin:56px auto 0; }
+    .faq-item { border-bottom:1px solid var(--border); }
+    .faq-q { width:100%; background:none; border:none; color:var(--white); font-family:"DM Sans",sans-serif; font-size:15px; font-weight:500; text-align:left; padding:22px 0; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:16px; transition:color var(--transition); }
+    .faq-q:hover { color:var(--accent); }
+    .faq-ico { font-size:20px; flex-shrink:0; transition:transform var(--transition); color:var(--text-muted); }
+    .faq-item.open .faq-ico { transform:rotate(45deg); color:var(--accent); }
+    .faq-ans { max-height:0; overflow:hidden; transition:max-height .4s ease; }
+    .faq-ans p { padding-bottom:20px; color:var(--text-muted); font-size:14px; line-height:1.75; }
+    .faq-item.open .faq-ans { max-height:300px; }
+
+    /* APP */
+    .app-section { background:rgba(255,255,255,.02); border-top:1px solid var(--border); border-bottom:1px solid var(--border); text-align:center; }
+    .app-badges { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-top:36px; }
+    .app-badge { display:inline-flex; align-items:center; gap:12px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:var(--r-md); padding:12px 24px; text-decoration:none; transition:all var(--transition); }
+    .app-badge:hover { background:rgba(255,255,255,.1); transform:translateY(-2px); }
+    .badge-icon { font-size:28px; }
+    .badge-top { font-size:10px; color:var(--text-muted); }
+    .badge-main { font-family:"Syne",sans-serif; font-size:16px; font-weight:700; color:var(--white); }
+
+    /* CONTACT */
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; }
+    .contact-channels { display:flex; flex-direction:column; gap:16px; margin-top:32px; }
+    .ch-item { display:flex; align-items:center; gap:14px; padding:16px 20px; background:rgba(255,255,255,.04); border:1px solid var(--border); border-radius:var(--r-md); }
+    .ch-icon { width:40px; height:40px; border-radius:var(--r-sm); background:var(--accent-glow); display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+    .ch-label { font-size:12px; color:var(--text-muted); }
+    .ch-value { font-size:14px; font-weight:500; color:var(--white); }
+    .contact-form { display:flex; flex-direction:column; gap:14px; }
+    .fg { display:flex; flex-direction:column; gap:6px; }
+    .fl { font-size:12px; font-weight:500; color:var(--text-muted); letter-spacing:.5px; }
+    .form-input, .form-textarea, .form-select { background:rgba(255,255,255,.05); border:1px solid var(--border); border-radius:var(--r-sm); padding:12px 16px; font-family:"DM Sans",sans-serif; font-size:14px; color:var(--white); transition:border-color var(--transition); outline:none; width:100%; }
+    .form-input::placeholder, .form-textarea::placeholder { color:rgba(255,255,255,.25); }
+    .form-input:focus, .form-textarea:focus, .form-select:focus { border-color:rgba(200,241,53,.4); background:rgba(200,241,53,.03); }
+    .form-textarea { min-height:120px; resize:vertical; }
+    .form-select option { background:var(--ink-soft); }
+
+    /* FOOTER */
+    footer { padding:64px 5vw 32px; border-top:1px solid var(--border); }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; margin-bottom:56px; }
+    .footer-brand p { font-size:13px; color:var(--text-muted); margin-top:14px; max-width:280px; line-height:1.7; }
+    .fc-title { font-family:"Syne",sans-serif; font-size:12px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--white); margin-bottom:18px; }
+    .footer-links { list-style:none; display:flex; flex-direction:column; gap:11px; }
+    .footer-links a { color:var(--text-muted); text-decoration:none; font-size:13px; transition:color var(--transition); }
+    .footer-links a:hover { color:var(--white); }
+    .footer-bottom { display:flex; justify-content:space-between; align-items:center; padding-top:24px; border-top:1px solid var(--border); flex-wrap:wrap; gap:8px; }
+    .footer-bottom p { font-size:12px; color:var(--text-muted); }
+    .footer-designer { font-family:"Syne",sans-serif; font-weight:700; font-size:12px; color:var(--accent); letter-spacing:1px; }
+    .footer-super { font-size:11px; color:rgba(255,255,255,.2); margin-top:8px; }
+
+    /* AUTH */
+    .auth-card { background:rgba(255,255,255,.04); border:1px solid var(--border); border-radius:var(--r-xl); padding:48px; width:100%; max-width:440px; position:relative; }
+    .auth-back { position:absolute; top:24px; left:24px; background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:22px; transition:color var(--transition); }
+    .auth-back:hover { color:var(--white); }
+    .auth-logo { display:flex; justify-content:center; margin-bottom:32px; }
+    .auth-title { font-family:"Syne",sans-serif; font-size:1.7rem; font-weight:800; color:var(--white); text-align:center; margin-bottom:6px; }
+    .auth-sub { font-size:14px; color:var(--text-muted); text-align:center; margin-bottom:36px; }
+    .auth-form { display:flex; flex-direction:column; gap:16px; }
+    .auth-footer { text-align:center; margin-top:24px; font-size:13px; color:var(--text-muted); }
+    .auth-footer a { color:var(--accent); text-decoration:none; font-weight:600; }
+    .auth-divider { display:flex; align-items:center; gap:12px; margin:8px 0; color:var(--text-muted); font-size:12px; }
+    .auth-divider::before, .auth-divider::after { content:""; flex:1; height:1px; background:var(--border); }
+
+    /* DASHBOARD */
+    .dash-sidebar { width:240px; flex-shrink:0; background:rgba(255,255,255,.02); border-right:1px solid var(--border); padding:28px 20px; display:flex; flex-direction:column; min-height:100vh; position:sticky; top:0; height:100vh; overflow-y:auto; }
+    .dash-nav { display:flex; flex-direction:column; gap:4px; flex:1; }
+    .dash-nav-item { display:flex; align-items:center; gap:10px; padding:11px 14px; border-radius:var(--r-sm); font-size:13.5px; color:var(--text-muted); cursor:pointer; transition:all var(--transition); border:none; background:none; width:100%; text-align:left; font-family:"DM Sans",sans-serif; }
+    .dash-nav-item:hover { background:rgba(255,255,255,.05); color:var(--white); }
+    .dash-nav-item.active { background:var(--accent-glow); color:var(--accent); }
+    .nav-sep { height:1px; background:var(--border); margin:12px 0; }
+    .nav-icon { width:18px; text-align:center; font-size:16px; }
+    .user-chip { display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:var(--r-md); background:rgba(255,255,255,.04); border:1px solid var(--border); margin-top:16px; }
+    .user-avatar { width:36px; height:36px; border-radius:50%; background:var(--accent); color:var(--ink); display:flex; align-items:center; justify-content:center; font-family:"Syne",sans-serif; font-weight:700; font-size:10px; flex-shrink:0; text-align:center; line-height:1.2; }
+    .user-name { font-size:11.5px; font-weight:600; color:var(--white); line-height:1.3; }
+    .user-role { font-size:11px; color:var(--text-muted); }
+
+    .dash-main { flex:1; padding:36px; overflow-y:auto; min-height:100vh; }
+    .dash-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:32px; }
+    .dash-greeting { font-family:"Syne",sans-serif; font-size:1.4rem; font-weight:800; color:var(--white); }
+    .dash-greeting span { color:var(--accent); }
+    .dash-sub { font-size:13px; color:var(--text-muted); margin-top:4px; }
+    .notif-btn { background:rgba(255,255,255,.05); border:1px solid var(--border); border-radius:var(--r-md); padding:10px 16px; font-size:13px; color:var(--text-muted); display:flex; align-items:center; gap:8px; cursor:pointer; font-family:"DM Sans",sans-serif; }
+    .notif-btn:hover { background:rgba(255,255,255,.08); }
+
+    .dash-panel { display:none; }
+    .dash-panel.active { display:block; }
+
+    /* BALANCE CARD */
+    .balance-card { background:linear-gradient(135deg,#1A1A2E,#16213E,#0F3460); border:1px solid rgba(255,255,255,.08); border-radius:var(--r-xl); padding:32px; position:relative; overflow:hidden; margin-bottom:24px; }
+    .balance-card::after { content:""; position:absolute; top:-80px; right:-80px; width:240px; height:240px; background:radial-gradient(circle, rgba(200,241,53,.1) 0%, transparent 70%); pointer-events:none; }
+    .bc-top { display:flex; justify-content:space-between; align-items:start; margin-bottom:24px; }
+    .bc-acc-num { font-size:12px; color:rgba(255,255,255,.4); letter-spacing:2px; }
+    .bc-label { font-size:13px; color:rgba(255,255,255,.5); margin-bottom:8px; }
+    .bc-amount { font-family:"Syne",sans-serif; font-size:2.8rem; font-weight:800; color:var(--white); line-height:1; }
+    .bc-amount sup { font-size:1.2rem; }
+    .bc-bottom { display:flex; gap:32px; margin-top:28px; padding-top:20px; border-top:1px solid rgba(255,255,255,.08); flex-wrap:wrap; }
+    .bc-stat-label { font-size:11px; color:rgba(255,255,255,.4); text-transform:uppercase; letter-spacing:1px; }
+    .bc-stat-val { font-size:15px; font-weight:600; color:var(--white); margin-top:4px; }
+
+    /* MINI CARDS */
+    .cards-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-bottom:24px; }
+    .mini-card { background:rgba(255,255,255,.04); border:1px solid var(--border); border-radius:var(--r-lg); padding:22px; }
+    .mc-label { font-size:12px; color:var(--text-muted); margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+    .mc-dot { width:8px; height:8px; border-radius:50%; }
+    .mc-val { font-family:"Syne",sans-serif; font-size:1.35rem; font-weight:700; color:var(--white); }
+    .mc-sub { font-size:12px; color:var(--text-muted); margin-top:4px; }
+
+    .dash-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+
+    /* WIDGET */
+    .dash-widget { background:rgba(255,255,255,.03); border:1px solid var(--border); border-radius:var(--r-lg); padding:24px; }
+    .widget-title { font-family:"Syne",sans-serif; font-size:14px; font-weight:700; color:var(--white); margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; }
+    .w-link { font-size:12px; color:var(--accent); font-family:"DM Sans",sans-serif; font-weight:400; cursor:pointer; background:none; border:none; }
+
+    /* TRANSACTIONS */
+    .tx-list { display:flex; flex-direction:column; gap:2px; }
+    .tx-item { display:flex; align-items:center; gap:12px; padding:11px 8px; border-radius:var(--r-sm); transition:background var(--transition); }
+    .tx-item:hover { background:rgba(255,255,255,.04); }
+    .tx-icon { width:40px; height:40px; border-radius:var(--r-sm); display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+    .ti-g { background:rgba(0,212,168,.12); } .ti-r { background:rgba(255,107,74,.12); }
+    .ti-b { background:rgba(100,149,237,.12); } .ti-y { background:var(--accent-glow); }
+    .ti-o { background:rgba(255,165,0,.12); }
+    .tx-desc { flex:1; min-width:0; }
+    .tx-name { font-size:13.5px; color:var(--white); font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .tx-date { font-size:11px; color:var(--text-muted); margin-top:2px; }
+    .tx-amount { font-size:14px; font-weight:600; text-align:right; white-space:nowrap; }
+    .tx-neg { color:#FF6B6B; } .tx-pos { color:var(--teal); }
+    .tx-status { font-size:10px; color:var(--text-muted); margin-top:2px; text-align:right; }
+
+    /* CHART */
+    .chart-bars { display:flex; align-items:flex-end; gap:6px; height:100px; margin-top:16px; }
+    .cb-wrap { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; }
+    .cb-bar { width:100%; border-radius:4px 4px 0 0; transition:opacity .2s; }
+    .cb-bar:hover { opacity:.8; }
+    .cb-label { font-size:9px; color:var(--text-muted); }
+
+    /* TRANSFER FORM */
+    .transfer-form { display:flex; flex-direction:column; gap:14px; }
+    .inp-grp { position:relative; }
+    .inp-pre { position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:14px; color:var(--text-muted); font-weight:500; }
+    .inp-amount { padding-left:30px !important; font-family:"Syne",sans-serif; font-size:1.1rem; font-weight:700; }
+    .quick-amounts { display:flex; gap:8px; flex-wrap:wrap; }
+    .qa-btn { padding:6px 14px; border-radius:100px; border:1px solid var(--border); background:transparent; color:var(--text-muted); font-size:12px; cursor:pointer; transition:all var(--transition); font-family:"DM Sans",sans-serif; }
+    .qa-btn:hover { border-color:var(--accent); color:var(--accent); }
+
+    /* SERVICES */
+    .services-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:16px; }
+    .svc-btn { display:flex; align-items:center; gap:12px; padding:14px 16px; background:rgba(255,255,255,.04); border:1px solid var(--border); border-radius:var(--r-md); cursor:pointer; transition:all var(--transition); font-family:"DM Sans",sans-serif; font-size:13px; color:var(--white); text-align:left; }
+    .svc-btn:hover { border-color:rgba(200,241,53,.3); background:rgba(200,241,53,.06); color:var(--accent); }
+    .svc-icon { font-size:22px; flex-shrink:0; }
+    .svc-name { font-weight:500; }
+    .svc-sub { font-size:11px; color:var(--text-muted); margin-top:1px; }
+
+    /* CREDIT CARD */
+    .cc-visual { width:100%; max-width:300px; background:linear-gradient(135deg,#C8F135,#9EC019); border-radius:20px; padding:24px; aspect-ratio:1.6; position:relative; overflow:hidden; }
+    .cc-visual::before { content:""; position:absolute; top:-40px; right:-40px; width:140px; height:140px; border-radius:50%; background:rgba(255,255,255,.12); }
+    .cc-bank { font-family:"Syne",sans-serif; font-size:13px; font-weight:700; color:rgba(10,10,20,.5); }
+    .cc-chip { width:36px; height:28px; background:rgba(10,10,20,.15); border-radius:5px; margin:20px 0; }
+    .cc-num { font-family:"Syne",sans-serif; font-size:14px; font-weight:700; color:rgba(10,10,20,.7); letter-spacing:3px; }
+    .cc-foot { display:flex; justify-content:space-between; margin-top:14px; }
+    .cc-flabel { font-size:9px; text-transform:uppercase; letter-spacing:1px; color:rgba(10,10,20,.4); }
+    .cc-fval { font-size:13px; font-weight:600; color:rgba(10,10,20,.7); }
+
+    /* SUPPORT */
+    .support-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:24px; }
+    .support-card { background:rgba(255,255,255,.04); border:1px solid var(--border); border-radius:var(--r-lg); padding:22px; }
+    .support-card h3 { font-family:"Syne",sans-serif; font-size:14px; font-weight:700; color:var(--white); margin-bottom:14px; }
+    .sup-item { display:flex; flex-direction:column; gap:2px; margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid var(--border); }
+    .sup-item:last-child { margin-bottom:0; padding-bottom:0; border-bottom:none; }
+    .sup-label { font-size:11px; color:var(--text-muted); }
+    .sup-val { font-size:14px; font-weight:600; color:var(--white); }
+    .sup-val.ac { color:var(--accent); } .sup-val.tl { color:var(--teal); } .sup-val.co { color:var(--coral); }
+
+    /* PROFILE */
+    .profile-header { display:flex; align-items:center; gap:24px; margin-bottom:32px; padding-bottom:32px; border-bottom:1px solid var(--border); }
+    .profile-avatar { width:80px; height:80px; border-radius:50%; background:var(--accent); color:var(--ink); display:flex; align-items:center; justify-content:center; font-family:"Syne",sans-serif; font-size:16px; font-weight:800; text-align:center; line-height:1.3; }
+    .profile-name { font-family:"Syne",sans-serif; font-size:1.3rem; font-weight:800; color:var(--white); }
+    .profile-detail { font-size:13px; color:var(--text-muted); margin-top:4px; }
+    .profile-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .pf-field { background:rgba(255,255,255,.04); border:1px solid var(--border); border-radius:var(--r-md); padding:16px 18px; }
+    .pf-label { font-size:11px; color:var(--text-muted); margin-bottom:4px; }
+    .pf-val { font-size:14px; color:var(--white); font-weight:500; }
+
+    /* ALERTS */
+    .alert-box { padding:16px 20px; border-radius:var(--r-md); font-size:14px; display:flex; align-items:flex-start; gap:12px; animation:slideIn .3s ease; }
+    .alert-ok { background:rgba(0,212,168,.12); border:1px solid rgba(0,212,168,.25); color:var(--teal); }
+    .alert-err { background:rgba(255,107,74,.12); border:1px solid rgba(255,107,74,.25); color:var(--coral); }
+    @keyframes slideIn { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+
+    /* MODALS */
+    .modal-overlay { position:fixed; inset:0; z-index:9990; background:rgba(0,0,0,.82); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .25s; }
+    .modal-overlay.open { opacity:1; pointer-events:all; }
+    .modal-box { background:#1C1C2E; border:1px solid rgba(255,255,255,.1); border-radius:var(--r-xl); padding:40px; max-width:420px; width:90%; transform:scale(.95); transition:transform .25s; }
+    .modal-overlay.open .modal-box { transform:scale(1); }
+    .modal-icon { font-size:48px; text-align:center; margin-bottom:16px; }
+    .modal-title { font-family:"Syne",sans-serif; font-size:1.2rem; font-weight:800; color:var(--white); text-align:center; margin-bottom:10px; }
+    .modal-body { font-size:14px; color:var(--text-muted); text-align:center; line-height:1.7; margin-bottom:28px; }
+    .modal-actions { display:flex; gap:12px; }
+    .modal-actions button { flex:1; }
+
+    /* CONFIG TOGGLE */
+    .cfg-row { display:flex; justify-content:space-between; align-items:center; padding:18px 0; border-bottom:1px solid var(--border); }
+    .cfg-row:last-child { border-bottom:none; }
+    .cfg-info-title { font-size:14px; color:var(--white); }
+    .cfg-info-sub { font-size:12px; color:var(--text-muted); }
+    .toggle { width:44px; height:24px; border-radius:100px; cursor:pointer; position:relative; transition:background .2s; }
+    .toggle-thumb { width:20px; height:20px; border-radius:50%; position:absolute; top:2px; transition:all .2s; }
+
+    /* RESPONSIVE */
+    @media(max-width:900px) {
+      .hero { grid-template-columns:1fr; padding-top:120px; }
+      .hero-visual { display:none; }
+      .about-grid, .contact-grid, .cards-pg-grid, .dash-grid, .support-grid { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+      .nav-links { display:none; }
+    }
+    @media(max-width:640px) {
+      .hero { padding:110px 5vw 60px; }
+      .dash-sidebar { display:none; }
+      .footer-grid { grid-template-columns:1fr; }
+      .a11y-bar { top:auto; bottom:90px; transform:none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ ACCESSIBILITY TOOLBAR ═══ -->
+<aside class="a11y-bar" role="complementary" aria-label="Barra de accesibilidad">
+  <span class="a11y-tag" aria-hidden="true">A11Y</span>
+  <button class="a11y-btn" id="btn-contrast" onclick="toggleContrast()" aria-pressed="false" aria-label="Activar alto contraste" title="Alto contraste">
+    <span class="a11y-ico" aria-hidden="true">&#9680;</span><span>Contraste</span>
+  </button>
+  <button class="a11y-btn" onclick="changeFont(-1)" aria-label="Reducir tamano de letra" title="Reducir letra">
+    <span class="a11y-ico" aria-hidden="true" style="font-size:14px;font-family:Syne,sans-serif;font-weight:800;">A-</span><span>Reducir</span>
+  </button>
+  <button class="a11y-btn" onclick="changeFont(1)" aria-label="Aumentar tamano de letra" title="Aumentar letra">
+    <span class="a11y-ico" aria-hidden="true" style="font-size:19px;font-family:Syne,sans-serif;font-weight:800;">A+</span><span>Ampliar</span>
+  </button>
+  <button class="a11y-btn" id="btn-voice" onclick="toggleVoice()" aria-pressed="false" aria-label="Activar lectura en voz" title="Lectura de voz">
+    <span class="a11y-ico" aria-hidden="true">&#128266;</span><span>Voz</span>
+  </button>
+</aside>
+
+<!-- ═══ SCROLL TO TOP ═══ -->
+<button id="scroll-top" onclick="goToTop()" aria-label="Volver al inicio de la pagina" title="Volver arriba">&#8593;</button>
+
+<!-- ═══════════════ LANDING ═══════════════ -->
+<div id="view-landing" class="view active" role="main">
+  <nav class="nav" role="navigation" aria-label="Navegacion principal">
+    <a href="#" class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" aria-label="Banco Jn - Inicio">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="#C8F135"/>
+        <path d="M10 26V14C10 12.9 10.9 12 12 12H18C20.2 12 22 13.8 22 16C22 17.1 21.5 18.1 20.7 18.8C22.1 19.5 23 20.9 23 22.5C23 24.9 21.1 26.7 18.7 26.7H12C10.9 26.7 10 25.8 10 24.7" stroke="#0A0A14" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M10 19H19" stroke="#0A0A14" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="27" cy="12" r="3" fill="#0A0A14"/>
+      </svg>
+      <span class="logo-text">Banco<span>Jn</span></span>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="#personas">Personas</a></li>
+      <li><a href="#empresas">Empresas</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#faq">Ayuda</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" onclick="showView('login')" aria-label="Ingresar al portal">Ingresar</button>
+      <button class="btn btn-accent" onclick="showView('register')" aria-label="Abrir cuenta gratuita">Abrir cuenta</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <div class="hero-eyebrow" role="status"><span class="pulse-dot" aria-hidden="true"></span>Mas de 2.4 millones de clientes activos</div>
+      <h1 class="hero-title" id="hero-title">Tus finanzas.<br/><em>Sin limites.</em><br/>Sin pretextos.</h1>
+      <p class="hero-sub">Banco Jn redefine la experiencia bancaria. Abre tu cuenta en 5 minutos, transfiere en segundos y recibe hasta 4.2% E.A. sin cuotas de manejo. El banco del futuro, disponible hoy.</p>
+      <div class="hero-cta">
+        <button class="btn btn-accent btn-lg" onclick="showView('register')">Abrir mi cuenta gratis &rarr;</button>
+        <button class="btn btn-ghost btn-lg" onclick="showView('login')">Ver demo del portal</button>
+      </div>
+      <div class="hero-stats" role="list">
+        <div role="listitem"><div class="stat-num">4.2<span style="color:var(--accent)">%</span></div><div class="stat-label">Rendimiento E.A.</div></div>
+        <div role="listitem"><div class="stat-num">$0</div><div class="stat-label">Cuota de manejo</div></div>
+        <div role="listitem"><div class="stat-num">5<span style="color:var(--accent)">min</span></div><div class="stat-label">Para abrir tu cuenta</div></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="ph-balance">
+          <div class="ph-bal-label">Saldo disponible</div>
+          <div class="ph-bal-amt">$<span>20.000</span><span style="font-size:1rem;opacity:.5">.000</span></div>
+          <div class="ph-row"><span class="ph-row-l">Cuenta No.</span><span class="ph-row-v">&bull;&bull;&bull;&bull; 3821</span></div>
+          <div class="ph-row"><span class="ph-row-l">Rendimiento hoy</span><span class="ph-row-v" style="color:#C8F135">+$2.840</span></div>
+        </div>
+        <div class="ph-actions">
+          <div class="ph-act"><div class="ph-act-icon">&uarr;</div>Enviar</div>
+          <div class="ph-act"><div class="ph-act-icon">&darr;</div>Recibir</div>
+          <div class="ph-act"><div class="ph-act-icon">&#10227;</div>Pagar</div>
+          <div class="ph-act"><div class="ph-act-icon">+</div>Recargar</div>
+        </div>
+        <div class="ph-tx">
+          <div class="ph-tx-title">Ultimos movimientos</div>
+          <div class="ph-tx-item"><div><div class="ph-tx-name">Netflix Premium</div><div class="ph-tx-date">Hoy, 09:15</div></div><div class="ph-tx-amt n">-$54.900</div></div>
+          <div class="ph-tx-item"><div><div class="ph-tx-name">Transferencia recibida</div><div class="ph-tx-date">Ayer, 14:32</div></div><div class="ph-tx-amt p">+$450.000</div></div>
+          <div class="ph-tx-item"><div><div class="ph-tx-name">Supermercado Exito</div><div class="ph-tx-date">Ayer, 11:07</div></div><div class="ph-tx-amt n">-$127.400</div></div>
+        </div>
+      </div>
+      <div class="phone-glow"></div>
+    </div>
+  </section>
+
+  <!-- PERSONAS / EMPRESAS -->
+  <section id="personas" style="padding-top:48px" aria-labelledby="prod-title">
+    <div style="text-align:center;margin-bottom:12px"><span class="eyebrow">Productos y Beneficios</span></div>
+    <h2 class="sec-title" id="prod-title" style="text-align:center">Disenado para cada etapa<br/>de tu vida financiera.</h2>
+    <p class="sec-sub" style="text-align:center;margin:0 auto">Ya seas persona natural o empresa lista para escalar, Banco Jn tiene la solucion correcta.</p>
+    <div class="tabs-nav" role="tablist" aria-label="Segmento de cliente">
+      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-personas" id="tbtn-personas" onclick="switchTab('personas')">&#128100; Personas</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-empresas" id="tbtn-empresas" onclick="switchTab('empresas')">&#127970; Empresas</button>
+    </div>
+    <div id="tab-personas" class="tab-panel active" role="tabpanel" aria-labelledby="tbtn-personas">
+      <div class="product-grid">
+        <article class="product-card"><div class="p-icon g" aria-hidden="true">&#128176;</div><h3 class="p-title">Cuenta de Ahorro Jn+</h3><p class="p-desc">La cuenta que trabaja mientras duermes. Obtene hasta 4.2% E.A. sobre tu saldo diario sin cuotas, sin restricciones, sin letra pequena. Tu dinero crece automaticamente cada noche.</p><span class="p-tag">&#10022; 4.2% E.A. &middot; Sin cuota de manejo &middot; Retiros ilimitados</span></article>
+        <article class="product-card"><div class="p-icon y" aria-hidden="true">&#128179;</div><h3 class="p-title">Tarjeta Jn Flex</h3><p class="p-desc">Tu primera tarjeta de credito inteligente. Cupo desde $500.000 hasta $15 millones. 5% de cashback en compras en linea y 0% cuota de manejo el primer anio.</p><span class="p-tag">&#10022; Hasta 5% cashback &middot; Cupo flexible &middot; Seguro de compra incluido</span></article>
+        <article class="product-card"><div class="p-icon p" aria-hidden="true">&#127919;</div><h3 class="p-title">Credito de Consumo Jn</h3><p class="p-desc">Financia tus proyectos personales con tasas desde 1.2% MV. Plazos entre 12 y 84 meses, desembolso en 24 horas. Sin codeudor para montos hasta $20 millones.</p><span class="p-tag">&#10022; Desde 1.2% MV &middot; Desembolso en 24h &middot; Hasta $100M</span></article>
+      </div>
+      <div class="benefits-strip" aria-label="Beneficios para personas">
+        <div class="benefit-item"><div class="benefit-num">$0</div><div class="benefit-label">Cuota de manejo siempre</div></div>
+        <div class="benefit-item"><div class="benefit-num">24/7</div><div class="benefit-label">Atencion al cliente</div></div>
+        <div class="benefit-item"><div class="benefit-num">4.2%</div><div class="benefit-label">Rendimiento E.A.</div></div>
+        <div class="benefit-item"><div class="benefit-num">5%</div><div class="benefit-label">Cashback online</div></div>
+        <div class="benefit-item"><div class="benefit-num">5min</div><div class="benefit-label">Apertura digital</div></div>
+      </div>
+    </div>
+    <div id="tab-empresas" class="tab-panel" role="tabpanel" aria-labelledby="tbtn-empresas" id="empresas">
+      <div class="product-grid">
+        <article class="product-card"><div class="p-icon g" aria-hidden="true">&#127970;</div><h3 class="p-title">Cuenta Corriente Empresarial</h3><p class="p-desc">Gestiona los flujos de caja de tu empresa con herramientas de nivel profesional. Subcuentas por area, aprobacion multi-firma e integracion directa con ERP.</p><span class="p-tag">&#10022; Multi-firma &middot; API bancaria &middot; Reportes automaticos</span></article>
+        <article class="product-card"><div class="p-icon y" aria-hidden="true">&#9889;</div><h3 class="p-title">Pasarela de Pago Jn Pay</h3><p class="p-desc">Acepta pagos desde cualquier lugar del mundo con comisiones desde 1.9% + IVA. Compatible con PSE, tarjetas internacionales, billeteras digitales y QR.</p><span class="p-tag">&#10022; Desde 1.9% + IVA &middot; Liquidacion D+1 &middot; Sin mensualidad</span></article>
+        <article class="product-card"><div class="p-icon p" aria-hidden="true">&#128202;</div><h3 class="p-title">Credito Empresarial Jn</h3><p class="p-desc">Capital de trabajo o expansion. Financiacion desde $5 millones hasta $2.000 millones con tasas preferenciales para clientes con cuenta activa mayor a 6 meses.</p><span class="p-tag">&#10022; Tasas preferenciales &middot; Gestion de nomina &middot; Hasta $2.000M</span></article>
+      </div>
+      <div class="benefits-strip" aria-label="Beneficios para empresas">
+        <div class="benefit-item"><div class="benefit-num">API</div><div class="benefit-label">Integracion open banking</div></div>
+        <div class="benefit-item"><div class="benefit-num">D+1</div><div class="benefit-label">Liquidacion de pagos</div></div>
+        <div class="benefit-item"><div class="benefit-num">1.9%</div><div class="benefit-label">Comision minima</div></div>
+        <div class="benefit-item"><div class="benefit-num">360&deg;</div><div class="benefit-label">Gestion integral</div></div>
+        <div class="benefit-item"><div class="benefit-num">$2B</div><div class="benefit-label">Maximo credito</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="nosotros" aria-labelledby="about-title">
+    <div class="about-grid">
+      <div class="about-visual" aria-hidden="true">
+        <div><div style="font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--text-muted)">Fundado en 2019 &middot; Bogota, Colombia</div><div class="about-metric">2.4<span>M</span></div><div style="font-size:14px;color:var(--text-muted);margin-top:8px">clientes que confian en nosotros</div></div>
+        <div class="about-pillars">
+          <div class="about-pillar"><strong>&#128737;&#65039; Seguridad</strong>Cifrado AES-256 y autenticacion biometrica en todas las operaciones.</div>
+          <div class="about-pillar"><strong>&#127807; Sostenibilidad</strong>Compensamos 120% de nuestra huella de carbono con proyectos forestales.</div>
+          <div class="about-pillar"><strong>&#129309; Inclusion</strong>Cuenta para todos: desde emprendedores hasta grandes corporaciones.</div>
+          <div class="about-pillar"><strong>&#9889; Velocidad</strong>Infraestructura cloud-native con uptime del 99.99% certificado.</div>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Quienes somos</span>
+        <h2 class="sec-title" id="about-title">Un banco construido por y para la era digital.</h2>
+        <p style="color:var(--text-muted);line-height:1.8;margin-bottom:20px">Banco Jn nacio en 2019 con una mision clara: democratizar el acceso a servicios financieros de clase mundial en Colombia y America Latina. Somos una entidad vigilada por la Superintendencia Financiera de Colombia.</p>
+        <p style="color:var(--text-muted);line-height:1.8;margin-bottom:32px">Nuestra vision es ser el banco mas querido de la region: no el mas grande, sino el que genuinamente entiende la vida financiera de cada persona y la potencia con tecnologia.</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <div style="text-align:center;padding:20px 28px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--r-md)"><div style="font-family:Syne,sans-serif;font-size:1.4rem;font-weight:800;color:var(--accent)">350+</div><div style="font-size:12px;color:var(--text-muted);margin-top:4px">Colaboradores</div></div>
+          <div style="text-align:center;padding:20px 28px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--r-md)"><div style="font-family:Syne,sans-serif;font-size:1.4rem;font-weight:800;color:var(--accent)">99.99%</div><div style="font-size:12px;color:var(--text-muted);margin-top:4px">Uptime</div></div>
+          <div style="text-align:center;padding:20px 28px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--r-md)"><div style="font-family:Syne,sans-serif;font-size:1.4rem;font-weight:800;color:var(--accent)">SFC</div><div style="font-size:12px;color:var(--text-muted);margin-top:4px">Vigilados</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP DOWNLOAD -->
+  <section class="app-section" aria-labelledby="app-title">
+    <span class="eyebrow">Disponible en tu bolsillo</span>
+    <h2 class="sec-title" id="app-title">Descarga Banco Jn.<br/>Tu banco en la palma de la mano.</h2>
+    <p class="sec-sub" style="margin:0 auto;text-align:center">Mas de 2 millones de descargas. Rated 4.8 estrellas en App Store y Play Store.</p>
+    <div class="app-badges" role="list">
+      <a href="#" class="app-badge" role="listitem" aria-label="Descargar en App Store"><div class="badge-icon" aria-hidden="true">&#127822;</div><div><div class="badge-top">Disponible en</div><div class="badge-main">App Store</div></div></a>
+      <a href="#" class="app-badge" role="listitem" aria-label="Descargar en Google Play"><div class="badge-icon" aria-hidden="true">&#9654;</div><div><div class="badge-top">Disponible en</div><div class="badge-main">Google Play</div></div></a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div style="text-align:center"><span class="eyebrow">Centro de Ayuda</span><h2 class="sec-title" id="faq-title">Las respuestas que necesitas,<br/>sin rodeos.</h2></div>
+    <div class="faq-list" role="list">
+      <div class="faq-item" role="listitem"><button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Banco Jn esta vigilado por la Superintendencia Financiera?<span class="faq-ico" aria-hidden="true">+</span></button><div class="faq-ans" role="region"><p>Si. Banco Jn es una entidad vigilada por la Superintendencia Financiera de Colombia (SFC). Tus depositos estan protegidos por FOGAFIN hasta por 50 millones de pesos por cuenta.</p></div></div>
+      <div class="faq-item" role="listitem"><button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Como abro mi cuenta y cuanto tiempo tarda?<span class="faq-ico" aria-hidden="true">+</span></button><div class="faq-ans" role="region"><p>El proceso es 100% digital y tarda aproximadamente 5 minutos. Solo necesitas tu cedula vigente, un selfie para validacion biometrica y un numero de celular activo.</p></div></div>
+      <div class="faq-item" role="listitem"><button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Que pasa si pierdo o me roban el celular?<span class="faq-ico" aria-hidden="true">+</span></button><div class="faq-ans" role="region"><p>Puedes bloquear tu cuenta y tarjetas inmediatamente desde nuestra linea de emergencias 24/7 (01 8000 912 345). Todas las sesiones abiertas se cierran automaticamente al bloquear la cuenta.</p></div></div>
+      <div class="faq-item" role="listitem"><button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Como funciona el rendimiento del 4.2% E.A.?<span class="faq-ico" aria-hidden="true">+</span></button><div class="faq-ans" role="region"><p>El rendimiento se calcula diariamente sobre el saldo promedio del dia y se abona cada domingo. No hay saldo minimo ni penalidades por retiro.</p></div></div>
+      <div class="faq-item" role="listitem"><button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Banco Jn cobra comisiones por transferencias?<span class="faq-ico" aria-hidden="true">+</span></button><div class="faq-ans" role="region"><p>Las transferencias entre cuentas Banco Jn son siempre gratuitas e instantaneas. Las transferencias a otros bancos son gratuitas las primeras 10 del mes; a partir de la 11 tienen un costo de $2.500 mas IVA.</p></div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contacto" aria-labelledby="contact-title">
+    <div class="contact-grid">
+      <div>
+        <span class="eyebrow">Contactanos</span>
+        <h2 class="sec-title" id="contact-title">Siempre hay alguien<br/>aqui para ti.</h2>
+        <p class="sec-sub">Nuestros expertos estan disponibles 24/7 por multiples canales.</p>
+        <div class="contact-channels" role="list">
+          <div class="ch-item" role="listitem"><div class="ch-icon" aria-hidden="true">&#128222;</div><div><div class="ch-label">Linea de atencion</div><div class="ch-value">01 8000 912 345 (gratuito)</div></div></div>
+          <div class="ch-item" role="listitem"><div class="ch-icon" aria-hidden="true">&#128172;</div><div><div class="ch-label">WhatsApp Empresarial</div><div class="ch-value">+57 300 JN BANCO</div></div></div>
+          <div class="ch-item" role="listitem"><div class="ch-icon" aria-hidden="true">&#128231;</div><div><div class="ch-label">Correo electronico</div><div class="ch-value">clientes@bancojn.com.co</div></div></div>
+          <div class="ch-item" role="listitem"><div class="ch-icon" aria-hidden="true">&#128336;</div><div><div class="ch-label">Horario de atencion</div><div class="ch-value">Lun&ndash;Vie 7am&ndash;10pm &middot; Sab&ndash;Dom 8am&ndash;8pm</div></div></div>
+        </div>
+      </div>
+      <div>
+        <form class="contact-form" onsubmit="handleContact(event)" aria-label="Formulario de contacto" novalidate>
+          <h3 style="font-family:Syne,sans-serif;font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:8px">Envianos un mensaje</h3>
+          <div class="fg"><label class="fl" for="c-name">Nombre completo</label><input type="text" id="c-name" class="form-input" placeholder="Tu nombre y apellidos" required /></div>
+          <div class="fg"><label class="fl" for="c-email">Correo electronico</label><input type="email" id="c-email" class="form-input" placeholder="tucorreo@email.com" required /></div>
+          <div class="fg"><label class="fl" for="c-topic">Motivo de contacto</label><select id="c-topic" class="form-select form-input" required><option value="">Selecciona un tema</option><option>Apertura de cuenta</option><option>Productos y servicios</option><option>Reclamo o queja</option><option>Soporte tecnico</option><option>Alianzas comerciales</option><option>Otro</option></select></div>
+          <div class="fg"><label class="fl" for="c-msg">Mensaje</label><textarea id="c-msg" class="form-textarea" placeholder="Cuentanos como podemos ayudarte..." required></textarea></div>
+          <button type="submit" class="btn btn-accent btn-full">Enviar mensaje &rarr;</button>
+          <div id="contact-ok" style="display:none" class="alert-box alert-ok" role="status" aria-live="polite">&#9989; Mensaje enviado. Te respondemos en menos de 2 horas habiles.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="cursor:default">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#C8F135"/><path d="M10 26V14C10 12.9 10.9 12 12 12H18C20.2 12 22 13.8 22 16C22 17.1 21.5 18.1 20.7 18.8C22.1 19.5 23 20.9 23 22.5C23 24.9 21.1 26.7 18.7 26.7H12C10.9 26.7 10 25.8 10 24.7" stroke="#0A0A14" stroke-width="2.2" stroke-linecap="round"/><path d="M10 19H19" stroke="#0A0A14" stroke-width="2.2" stroke-linecap="round"/><circle cx="27" cy="12" r="3" fill="#0A0A14"/></svg>
+          <span class="logo-text" style="font-size:18px">Banco<span>Jn</span></span>
+        </div>
+        <p>Banco Jn S.A. &middot; Vigilado Superintendencia Financiera de Colombia &middot; NIT 901.234.567-8 &middot; Depositos protegidos por FOGAFIN hasta 50 millones de pesos.</p>
+      </div>
+      <div><p class="fc-title">Personas</p><ul class="footer-links"><li><a href="#">Cuenta de ahorro</a></li><li><a href="#">Tarjeta Jn Flex</a></li><li><a href="#">Credito de consumo</a></li><li><a href="#">Seguros digitales</a></li><li><a href="#">Inversiones CDT</a></li></ul></div>
+      <div><p class="fc-title">Empresa</p><ul class="footer-links"><li><a href="#">Cuenta corriente</a></li><li><a href="#">Jn Pay</a></li><li><a href="#">Credito empresarial</a></li><li><a href="#">Gestion de nomina</a></li><li><a href="#">API bancaria</a></li></ul></div>
+      <div><p class="fc-title">Legal y apoyo</p><ul class="footer-links"><li><a href="#">Defensor del consumidor</a></li><li><a href="#">Politica de privacidad</a></li><li><a href="#">Terminos y condiciones</a></li><li><a href="#">Gobierno corporativo</a></li><li><a href="#">Tarifas y comisiones</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Banco Jn S.A. Todos los derechos reservados.</p>
+      <p class="footer-designer">DISENADO POR JUAN NICOLAS ACEVEDO LOPEZ</p>
+    </div>
+    <p class="footer-super">Las tasas de interes mencionadas son referenciales y pueden variar. Consulta las tasas vigentes en nuestra plataforma. Producto sujeto a estudio de credito.</p>
+  </footer>
+</div>
+
+<!-- ═══════════════ LOGIN ═══════════════ -->
+<div id="view-login" class="view" aria-label="Inicio de sesion">
+  <div class="auth-card" role="main">
+    <button class="auth-back" onclick="showView('landing')" aria-label="Volver">&#8592;</button>
+    <div class="auth-logo" aria-hidden="true">
+      <svg width="48" height="48" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#C8F135"/><path d="M10 26V14C10 12.9 10.9 12 12 12H18C20.2 12 22 13.8 22 16C22 17.1 21.5 18.1 20.7 18.8C22.1 19.5 23 20.9 23 22.5C23 24.9 21.1 26.7 18.7 26.7H12C10.9 26.7 10 25.8 10 24.7" stroke="#0A0A14" stroke-width="2.2" stroke-linecap="round"/><path d="M10 19H19" stroke="#0A0A14" stroke-width="2.2" stroke-linecap="round"/><circle cx="27" cy="12" r="3" fill="#0A0A14"/></svg>
+    </div>
+    <h1 class="auth-title">Bienvenido de nuevo</h1>
+    <p class="auth-sub">Ingresa a tu portal Banco Jn de forma segura</p>
+    <form class="auth-form" onsubmit="handleLogin(event)" novalidate>
+      <div class="fg"><label class="fl" for="l-email">Correo electronico o numero de cuenta</label><input type="email" id="l-email" class="form-input" placeholder="tucorreo@email.com" required value="demo@bancojn.com" autocomplete="username"/></div>
+      <div class="fg"><label class="fl" for="l-pass">Contrasena</label><input type="password" id="l-pass" class="form-input" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" required value="demo1234" autocomplete="current-password"/></div>
+      <div style="display:flex;justify-content:flex-end"><a href="#" style="font-size:13px;color:var(--accent);text-decoration:none">Olvidaste tu contrasena?</a></div>
+      <button type="submit" class="btn btn-accent btn-full">Ingresar al portal &rarr;</button>
+      <div id="login-err" style="display:none" class="alert-box alert-err" role="alert">&#10060; Credenciales incorrectas. Intenta de nuevo.</div>
+    </form>
+    <div class="auth-divider">o continua con</div>
+    <button class="btn btn-ghost btn-full" style="justify-content:center;gap:10px" onclick="showDash()">&#128272; Acceso biometrico / Face ID</button>
+    <div class="auth-footer">No tienes cuenta? <a href="#" onclick="showView('register')">Creala gratis aqui</a></div>
+  </div>
+</div>
+
+<!-- ═══════════════ REGISTER ═══════════════ -->
+<div id="view-register" class="view" aria-label="Registro de cuenta">
+  <div class="auth-card" role="main" style="max-width:500px">
+    <button class="auth-back" onclick="showView('landing')" aria-label="Volver">&#8592;</button>
+    <div class="auth-logo" aria-hidden="true">
+      <svg width="48" height="48" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#C8F135"/><path d="M10 26V14C10 12.9 10.9 12 12 12H18C20.2 12 22 13.8 22 16C22 17.1 21.5 18.1 20.7 18.8C22.1 19.5 23 20.9 23 22.5C23 24.9 21.1 26.7 18.7 26.7H12C10.9 26.7 10 25.8 10 24.7" stroke="#0A0A14" stroke-width="2.2" stroke-linecap="round"/><path d="M10 19H19" stroke="#0A0A14" stroke-width="2.2" stroke-linecap="round"/><circle cx="27" cy="12" r="3" fill="#0A0A14"/></svg>
+    </div>
+    <h1 class="auth-title">Abre tu cuenta</h1>
+    <p class="auth-sub">Sin cuota de manejo. 100% digital. Lista en 5 minutos.</p>
+    <form class="auth-form" onsubmit="handleRegister(event)" novalidate>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="fg"><label class="fl" for="r-fname">Primer nombre</label><input type="text" id="r-fname" class="form-input" placeholder="Nombre" required /></div>
+        <div class="fg"><label class="fl" for="r-lname">Apellidos</label><input type="text" id="r-lname" class="form-input" placeholder="Apellidos" required /></div>
+      </div>
+      <div class="fg"><label class="fl" for="r-id">Numero de cedula</label><input type="text" id="r-id" class="form-input" placeholder="Tu numero de identificacion" required /></div>
+      <div class="fg"><label class="fl" for="r-email">Correo electronico</label><input type="email" id="r-email" class="form-input" placeholder="tucorreo@email.com" required /></div>
+      <div class="fg"><label class="fl" for="r-phone">Celular</label><input type="tel" id="r-phone" class="form-input" placeholder="+57 300 000 0000" required /></div>
+      <div class="fg"><label class="fl" for="r-pass">Contrasena</label><input type="password" id="r-pass" class="form-input" placeholder="Minimo 8 caracteres" required /></div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.6">Al crear tu cuenta aceptas nuestros <a href="#" style="color:var(--accent)">Terminos y Condiciones</a> y la <a href="#" style="color:var(--accent)">Politica de Privacidad</a>. Datos protegidos bajo Ley 1581 de 2012.</div>
+      <button type="submit" class="btn btn-accent btn-full">Crear mi cuenta gratis &rarr;</button>
+    </form>
+    <div class="auth-footer">Ya tienes cuenta? <a href="#" onclick="showView('login')">Inicia sesion aqui</a></div>
+  </div>
+</div>
+
+<!-- ═══════════════ DASHBOARD ═══════════════ -->
+<div id="view-dashboard" class="view" aria-label="Portal bancario privado">
+
+  <!-- SIDEBAR -->
+  <nav class="dash-sidebar" role="navigation" aria-label="Menu del portal">
+    <div style="margin-bottom:36px;padding:0 8px">
+      <div class="nav-logo" style="cursor:default">
+        <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#C8F135"/><path d="M10 26V14C10 12.9 10.9 12 12 12H18C20.2 12 22 13.8 22 16C22 17.1 21.5 18.1 20.7 18.8C22.1 19.5 23 20.9 23 22.5C23 24.9 21.1 26.7 18.7 26.7H12C10.9 26.7 10 25.8 10 24.7" stroke="#0A0A14" stroke-width="2.2" stroke-linecap="round"/><path d="M10 19H19" stroke="#0A0A14" stroke-width="2.2" stroke-linecap="round"/><circle cx="27" cy="12" r="3" fill="#0A0A14"/></svg>
+        <span class="logo-text" style="font-size:17px">Banco<span>Jn</span></span>
+      </div>
+    </div>
+    <div class="dash-nav">
+      <button class="dash-nav-item active" onclick="switchPanel('inicio',this)" aria-current="page"><span class="nav-icon" aria-hidden="true">&#127968;</span> Inicio</button>
+      <button class="dash-nav-item" onclick="switchPanel('transferencias',this)"><span class="nav-icon" aria-hidden="true">&#8596;</span> Transferencias</button>
+      <button class="dash-nav-item" onclick="switchPanel('tarjetas',this)"><span class="nav-icon" aria-hidden="true">&#128179;</span> Mis tarjetas</button>
+      <button class="dash-nav-item" onclick="switchPanel('movimientos',this)"><span class="nav-icon" aria-hidden="true">&#128203;</span> Movimientos</button>
+      <button class="dash-nav-item" onclick="switchPanel('soporte',this)"><span class="nav-icon" aria-hidden="true">&#128394;</span> Soporte</button>
+      <button class="dash-nav-item" onclick="switchPanel('perfil',this)"><span class="nav-icon" aria-hidden="true">&#128100;</span> Mi perfil</button>
+      <div class="nav-sep" aria-hidden="true"></div>
+      <button class="dash-nav-item" onclick="switchPanel('config',this)"><span class="nav-icon" aria-hidden="true">&#9881;</span> Configuracion</button>
+      <button class="dash-nav-item" onclick="confirmLogout()" style="color:#FF9C9C"><span class="nav-icon" aria-hidden="true">&#8592;</span> Cerrar sesion</button>
+    </div>
+    <div class="user-chip">
+      <div class="user-avatar" aria-hidden="true">JN<br/>AL</div>
+      <div><div class="user-name">Juan Nicolas<br/>Acevedo Lopez</div><div class="user-role">Cuenta Premium</div></div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="dash-main" id="dash-main">
+    <div class="dash-header">
+      <div>
+        <h1 class="dash-greeting">Buenos dias, <span>Juan Nicolas</span> &#128075;</h1>
+        <p class="dash-sub">Viernes, 29 de mayo de 2026 &middot; Todo en orden con tu cuenta</p>
+      </div>
+      <button class="notif-btn" aria-label="3 notificaciones pendientes">&#128276; <span>3 notificaciones</span></button>
+    </div>
+
+    <!-- ── INICIO ── -->
+    <div id="panel-inicio" class="dash-panel active">
+      <div class="balance-card" aria-label="Saldo de Juan Nicolas Acevedo Lopez">
+        <div class="bc-top">
+          <div>
+            <div class="bc-label">Saldo disponible</div>
+            <div class="bc-amount" id="bal-display" aria-live="polite" aria-atomic="true">
+              <sup>$</sup><span id="bal-int">20.000.000</span><span style="font-size:1.4rem;opacity:.6">,00</span>
+            </div>
+          </div>
+          <div style="text-align:right">
+            <div class="bc-acc-num">CC &middot; 0042-3821-7890</div>
+            <div style="margin-top:8px;display:inline-flex;align-items:center;gap:6px;background:rgba(200,241,53,.1);border:1px solid rgba(200,241,53,.2);border-radius:100px;padding:4px 12px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent)"></span><span style="font-size:12px;color:var(--accent)">Cuenta activa</span></div>
+          </div>
+        </div>
+        <div class="bc-bottom">
+          <div><div class="bc-stat-label">Rendimiento este mes</div><div class="bc-stat-val">$84.000 <span style="font-size:12px;color:var(--teal)">+4.2% E.A.</span></div></div>
+          <div><div class="bc-stat-label">Gastos del mes</div><div class="bc-stat-val" style="color:#FF9C9C">$2.847.600</div></div>
+          <div><div class="bc-stat-label">Ingresos del mes</div><div class="bc-stat-val" style="color:var(--teal)">$7.200.000</div></div>
+          <div><div class="bc-stat-label">Proximo pago tarjeta</div><div class="bc-stat-val">$854.200 &middot; 5 jun</div></div>
+        </div>
+      </div>
+
+      <div class="cards-row">
+        <div class="mini-card"><div class="mc-label"><span class="mc-dot" style="background:var(--accent)"></span>Cashback acumulado</div><div class="mc-val">$128.400</div><div class="mc-sub">+$8.400 este mes &middot; Disponible para redimir</div></div>
+        <div class="mini-card"><div class="mc-label"><span class="mc-dot" style="background:var(--teal)"></span>Cupo disponible tarjeta</div><div class="mc-val">$3.850.000</div><div class="mc-sub">De $5.000.000 total &middot; 77% libre</div></div>
+        <div class="mini-card"><div class="mc-label"><span class="mc-dot" style="background:#A78BFA"></span>Rendimientos 2026</div><div class="mc-val">$218.760</div><div class="mc-sub">Acumulados este anio sobre saldo promedio</div></div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dash-widget" aria-label="Ultimos movimientos">
+          <div class="widget-title">Ultimos movimientos <button class="w-link" onclick="gotoPanel('movimientos')">Ver todos &rarr;</button></div>
+          <div class="tx-list" id="home-txs" role="list">
+            <div class="tx-item" role="listitem"><div class="tx-icon ti-g">&#128184;</div><div class="tx-desc"><div class="tx-name">Transferencia recibida</div><div class="tx-date">Hoy, 08:47 &middot; Carlos Meza</div></div><div><div class="tx-amount tx-pos">+$450.000</div><div class="tx-status">Acreditado</div></div></div>
+            <div class="tx-item" role="listitem"><div class="tx-icon ti-r">&#128722;</div><div class="tx-desc"><div class="tx-name">Exito Calle 80</div><div class="tx-date">Ayer, 15:23</div></div><div><div class="tx-amount tx-neg">-$127.450</div><div class="tx-status">Debito</div></div></div>
+            <div class="tx-item" role="listitem"><div class="tx-icon ti-b">&#128250;</div><div class="tx-desc"><div class="tx-name">Netflix Premium</div><div class="tx-date">27 may &middot; Suscripcion</div></div><div><div class="tx-amount tx-neg">-$54.900</div><div class="tx-status">Debito automatico</div></div></div>
+            <div class="tx-item" role="listitem"><div class="tx-icon ti-y">&#11088;</div><div class="tx-desc"><div class="tx-name">Cashback Jn Flex</div><div class="tx-date">25 may &middot; Bono mensual</div></div><div><div class="tx-amount tx-pos">+$8.400</div><div class="tx-status">Premio</div></div></div>
+            <div class="tx-item" role="listitem"><div class="tx-icon ti-g">&#128188;</div><div class="tx-desc"><div class="tx-name">Nomina Empresa XYZ</div><div class="tx-date">25 may</div></div><div><div class="tx-amount tx-pos">+$6.800.000</div><div class="tx-status">Acreditado</div></div></div>
+          </div>
+        </div>
+        <div class="dash-widget" aria-label="Gastos mensuales 2026">
+          <div class="widget-title">Gastos mensuales 2026</div>
+          <div class="chart-bars" id="chart" role="img" aria-label="Grafico de barras de gastos por mes"></div>
+          <div style="margin-top:24px;display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--text-muted)">Mes mas alto: Marzo</span><span style="color:#FF9C9C;font-weight:600">$4.120.000</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--text-muted)">Promedio mensual</span><span style="color:var(--white);font-weight:600">$2.847.600</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--text-muted)">Proyeccion junio</span><span style="color:var(--teal);font-weight:600">~$2.600.000</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TRANSFERENCIAS ── -->
+    <div id="panel-transferencias" class="dash-panel">
+      <h2 style="font-family:Syne,sans-serif;font-size:1.3rem;font-weight:800;color:var(--white);margin-bottom:8px">Transferencias y Pagos</h2>
+      <p style="color:var(--text-muted);font-size:13px;margin-bottom:24px">Envia dinero y paga servicios de forma rapida y segura desde tu cuenta.</p>
+      <div id="tx-alert" style="margin-bottom:14px"></div>
+      <div class="dash-grid">
+
+        <!-- FORM -->
+        <div class="dash-widget">
+          <div class="widget-title">Nueva transferencia</div>
+          <div class="transfer-form">
+            <div class="fg"><label class="fl" for="t-recipient">Destinatario</label><input type="text" id="t-recipient" class="form-input" placeholder="Nombre, alias o numero de cuenta" /></div>
+            <div class="fg"><label class="fl" for="t-bank">Banco destino</label>
+              <select id="t-bank" class="form-select form-input">
+                <option>Banco Jn (Instantaneo &middot; Gratis)</option>
+                <option>Bancolombia</option><option>Davivienda</option><option>BBVA Colombia</option><option>Banco de Bogota</option><option>Nequi / Daviplata</option>
+              </select>
+            </div>
+            <div class="fg"><label class="fl" for="t-amount">Monto a transferir</label>
+              <div class="inp-grp"><span class="inp-pre" aria-hidden="true">$</span><input type="number" id="t-amount" class="form-input inp-amount" placeholder="0" min="1000" step="1000" /></div>
+            </div>
+            <div>
+              <p style="font-size:11px;color:var(--text-muted);margin-bottom:8px">Montos rapidos:</p>
+              <div class="quick-amounts">
+                <button class="qa-btn" onclick="setAmt(50000)">$50.000</button>
+                <button class="qa-btn" onclick="setAmt(100000)">$100.000</button>
+                <button class="qa-btn" onclick="setAmt(200000)">$200.000</button>
+                <button class="qa-btn" onclick="setAmt(500000)">$500.000</button>
+                <button class="qa-btn" onclick="setAmt(1000000)">$1.000.000</button>
+              </div>
+            </div>
+            <div class="fg"><label class="fl" for="t-note">Descripcion (opcional)</label><input type="text" id="t-note" class="form-input" placeholder="Pago de arriendo, prestamo, etc." /></div>
+            <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--r-md);padding:14px;font-size:12px;color:var(--text-muted)">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>Comision:</span><span style="color:var(--teal)">$0 (Gratis este mes)</span></div>
+              <div style="display:flex;justify-content:space-between"><span>Tiempo:</span><span>Inmediato</span></div>
+            </div>
+            <button class="btn btn-accent btn-full" onclick="doTransfer()">Transferir ahora &rarr;</button>
+          </div>
+        </div>
+
+        <!-- SERVICES + CONTACTS -->
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <!-- PAGO DE SERVICIOS -->
+          <div class="dash-widget">
+            <div class="widget-title">Pago de servicios publicos</div>
+            <div class="services-grid">
+              <button class="svc-btn" onclick="openSvcModal('Telefonia','&#128241;','Claro / Movistar / TigoUne')" aria-label="Pagar telefonia">
+                <span class="svc-icon" aria-hidden="true">&#128241;</span><div><div class="svc-name">Telefonia</div><div class="svc-sub">Claro &middot; Movistar &middot; Tigo</div></div>
+              </button>
+              <button class="svc-btn" onclick="openSvcModal('Gas natural','&#128293;','Naturgas / Gas Natural')" aria-label="Pagar gas natural">
+                <span class="svc-icon" aria-hidden="true">&#128293;</span><div><div class="svc-name">Gas natural</div><div class="svc-sub">Naturgas &middot; Gas Natural</div></div>
+              </button>
+              <button class="svc-btn" onclick="openSvcModal('Agua / Acueducto','&#128167;','Acueducto de Bogota / EPM')" aria-label="Pagar agua y acueducto">
+                <span class="svc-icon" aria-hidden="true">&#128167;</span><div><div class="svc-name">Agua / Acueducto</div><div class="svc-sub">Acueducto &middot; EPM &middot; Triple A</div></div>
+              </button>
+              <button class="svc-btn" onclick="openSvcModal('Energia electrica','&#9889;','Codensa / EPM / Celsia')" aria-label="Pagar energia electrica">
+                <span class="svc-icon" aria-hidden="true">&#9889;</span><div><div class="svc-name">Energia electrica</div><div class="svc-sub">Codensa &middot; EPM &middot; Celsia</div></div>
+              </button>
+              <button class="svc-btn" onclick="openSvcModal('Internet / TV','&#128225;','ETB / Claro / Tigo Une')" aria-label="Pagar internet y television">
+                <span class="svc-icon" aria-hidden="true">&#128225;</span><div><div class="svc-name">Internet / TV</div><div class="svc-sub">ETB &middot; Claro &middot; Tigo Une</div></div>
+              </button>
+              <button class="svc-btn" onclick="openSvcModal('Otros servicios','&#127968;','Seguros / Impuestos / Otros')" aria-label="Pagar otros servicios">
+                <span class="svc-icon" aria-hidden="true">&#127968;</span><div><div class="svc-name">Otros servicios</div><div class="svc-sub">Seguros &middot; Impuestos</div></div>
+              </button>
+            </div>
+          </div>
+
+          <!-- CONTACTOS FRECUENTES -->
+          <div class="dash-widget">
+            <div class="widget-title">Contactos frecuentes</div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div role="button" tabindex="0" onclick="document.getElementById('t-recipient').value='Carlos Meza'" onkeypress="if(event.key==='Enter')document.getElementById('t-recipient').value='Carlos Meza'" style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--r-sm);background:rgba(255,255,255,.04);cursor:pointer" aria-label="Seleccionar Carlos Meza">
+                <div style="width:40px;height:40px;border-radius:50%;background:rgba(0,212,168,.15);display:flex;align-items:center;justify-content:center;font-family:Syne,sans-serif;font-weight:700;color:var(--teal)">CM</div>
+                <div style="flex:1"><div style="font-size:13.5px;color:var(--white);font-weight:500">Carlos Meza</div><div style="font-size:11px;color:var(--text-muted)">Banco Jn &middot; &bull;&bull;3421</div></div>
+                <div style="font-size:12px;color:var(--text-muted)">12 transf.</div>
+              </div>
+              <div role="button" tabindex="0" onclick="document.getElementById('t-recipient').value='Luz Marina Lopez'" onkeypress="if(event.key==='Enter')document.getElementById('t-recipient').value='Luz Marina Lopez'" style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--r-sm);background:rgba(255,255,255,.04);cursor:pointer" aria-label="Seleccionar Luz Marina Lopez">
+                <div style="width:40px;height:40px;border-radius:50%;background:var(--accent-glow);display:flex;align-items:center;justify-content:center;font-family:Syne,sans-serif;font-weight:700;color:var(--accent)">LL</div>
+                <div style="flex:1"><div style="font-size:13.5px;color:var(--white);font-weight:500">Luz Marina Lopez</div><div style="font-size:11px;color:var(--text-muted)">Bancolombia &middot; &bull;&bull;7819</div></div>
+                <div style="font-size:12px;color:var(--text-muted)">8 transf.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TARJETAS ── -->
+    <div id="panel-tarjetas" class="dash-panel">
+      <h2 style="font-family:Syne,sans-serif;font-size:1.3rem;font-weight:800;color:var(--white);margin-bottom:24px">Mis tarjetas</h2>
+      <div class="cards-pg-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+        <div>
+          <div class="cc-visual" aria-label="Tarjeta Jn Flex Debito terminacion 3821">
+            <div class="cc-bank">Banco Jn</div><div class="cc-chip" aria-hidden="true"></div>
+            <div class="cc-num">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 3821</div>
+            <div class="cc-foot"><div><div class="cc-flabel">Titular</div><div class="cc-fval" style="font-size:11px">JUAN N. ACEVEDO L.</div></div><div><div class="cc-flabel">Vence</div><div class="cc-fval">09/29</div></div></div>
+          </div>
+          <div style="margin-top:20px">
+            <h3 style="font-family:Syne,sans-serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:12px">Tarjeta Jn Flex Debito</h3>
+            <div><div style="display:flex;justify-content:space-between;font-size:13px;padding:10px 0;border-bottom:1px solid var(--border)"><span style="color:var(--text-muted)">Estado</span><span style="color:var(--teal)">&#9989; Activa</span></div><div style="display:flex;justify-content:space-between;font-size:13px;padding:10px 0;border-bottom:1px solid var(--border)"><span style="color:var(--text-muted)">Limite diario</span><span style="color:var(--white)">$5.000.000</span></div><div style="display:flex;justify-content:space-between;font-size:13px;padding:10px 0"><span style="color:var(--text-muted)">NFC / Sin contacto</span><span style="color:var(--white)">Activado</span></div></div>
+            <div style="display:flex;gap:10px;margin-top:16px"><button class="btn btn-ghost" style="flex:1;justify-content:center;font-size:13px">&#128274; Bloquear</button><button class="btn btn-outline" style="flex:1;justify-content:center;font-size:13px">&#128065; Ver PIN</button></div>
+          </div>
+        </div>
+        <div>
+          <div style="background:linear-gradient(135deg,#1A1A2E,#252545);border-radius:20px;padding:24px;border:1px solid rgba(255,255,255,.08);aspect-ratio:1.6;position:relative;overflow:hidden" aria-label="Tarjeta Jn Flex Credito terminacion 5502">
+            <div style="font-family:Syne,sans-serif;font-size:13px;font-weight:700;color:rgba(255,255,255,.5)">Banco Jn</div>
+            <div style="width:36px;height:28px;background:rgba(200,241,53,.2);border-radius:5px;margin:20px 0" aria-hidden="true"></div>
+            <div style="font-family:Syne,sans-serif;font-size:14px;font-weight:700;color:rgba(255,255,255,.7);letter-spacing:3px">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 5502</div>
+            <div style="display:flex;justify-content:space-between;margin-top:14px"><div><div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.3)">Titular</div><div style="font-size:11px;font-weight:600;color:rgba(255,255,255,.6)">JUAN N. ACEVEDO L.</div></div><div><div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.3)">Vence</div><div style="font-size:13px;font-weight:600;color:rgba(255,255,255,.6)">03/28</div></div></div>
+          </div>
+          <div style="margin-top:20px">
+            <h3 style="font-family:Syne,sans-serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:12px">Tarjeta Jn Flex Credito</h3>
+            <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--r-md);padding:16px;margin-bottom:12px"><div style="font-size:11px;color:var(--text-muted);margin-bottom:6px">Cupo utilizado</div><div style="background:var(--border);border-radius:100px;height:6px;overflow:hidden;margin-bottom:8px"><div style="width:23%;height:100%;background:var(--accent);border-radius:100px"></div></div><div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--white)">$1.150.000 usados</span><span style="color:var(--text-muted)">$5.000.000 total</span></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;padding:10px 0;border-bottom:1px solid var(--border)"><span style="color:var(--text-muted)">Proximo pago minimo</span><span style="color:var(--white)">$57.500</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;padding:10px 0"><span style="color:var(--text-muted)">Fecha de corte</span><span style="color:var(--white)">15 de cada mes</span></div>
+            <button class="btn btn-accent btn-full" style="margin-top:14px">Pagar mi tarjeta &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MOVIMIENTOS ── -->
+    <div id="panel-movimientos" class="dash-panel">
+      <h2 style="font-family:Syne,sans-serif;font-size:1.3rem;font-weight:800;color:var(--white);margin-bottom:8px">Historial de movimientos</h2>
+      <p style="color:var(--text-muted);font-size:13px;margin-bottom:24px">Cuenta de Juan Nicolas Acevedo Lopez &middot; CC 0042-3821-7890</p>
+      <div class="dash-widget">
+        <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+          <select class="form-select form-input" style="width:auto"><option>Mayo 2026</option><option>Abril 2026</option><option>Marzo 2026</option></select>
+          <select class="form-select form-input" style="width:auto"><option>Todos</option><option>Ingresos</option><option>Egresos</option><option>Transferencias</option></select>
+        </div>
+        <div class="tx-list" id="full-txs" role="list" aria-label="Historial completo de transacciones">
+          <div class="tx-item" role="listitem"><div class="tx-icon ti-g">&#128184;</div><div class="tx-desc"><div class="tx-name">Transferencia recibida &middot; Carlos Meza</div><div class="tx-date">29 mayo 2026 &middot; 08:47 &middot; Banco Jn</div></div><div><div class="tx-amount tx-pos">+$450.000</div><div class="tx-status">Acreditado</div></div></div>
+          <div class="tx-item" role="listitem"><div class="tx-icon ti-r">&#128722;</div><div class="tx-desc"><div class="tx-name">Exito Calle 80</div><div class="tx-date">28 mayo 2026 &middot; 15:23</div></div><div><div class="tx-amount tx-neg">-$127.450</div><div class="tx-status">Debito</div></div></div>
+          <div class="tx-item" role="listitem"><div class="tx-icon ti-b">&#128250;</div><div class="tx-desc"><div class="tx-name">Netflix Premium Colombia</div><div class="tx-date">27 mayo 2026 &middot; Debito automatico</div></div><div><div class="tx-amount tx-neg">-$54.900</div><div class="tx-status">Debito automatico</div></div></div>
+          <div class="tx-item" role="listitem"><div class="tx-icon ti-y">&#11088;</div><div class="tx-desc"><div class="tx-name">Cashback Jn Flex</div><div class="tx-date">25 mayo 2026 &middot; Sistema</div></div><div><div class="tx-amount tx-pos">+$8.400</div><div class="tx-status">Credito</div></div></div>
+          <div class="tx-item" role="listitem"><div class="tx-icon ti-g">&#128188;</div><div class="tx-desc"><div class="tx-name">Nomina Empresa XYZ S.A.S.</div><div class="tx-date">25 mayo 2026 &middot; PSE</div></div><div><div class="tx-amount tx-pos">+$6.800.000</div><div class="tx-status">Acreditado</div></div></div>
+          <div class="tx-item" role="listitem"><div class="tx-icon ti-r">&#9981;</div><div class="tx-desc"><div class="tx-name">Terpel &middot; Combustible</div><div class="tx-date">24 mayo 2026</div></div><div><div class="tx-amount tx-neg">-$98.000</div><div class="tx-status">Debito</div></div></div>
+          <div class="tx-item" role="listitem"><div class="tx-icon ti-b">&#127760;</div><div class="tx-desc"><div class="tx-name">Claro Colombia &middot; Internet</div><div class="tx-date">22 mayo 2026 &middot; PSE</div></div><div><div class="tx-amount tx-neg">-$89.900</div><div class="tx-status">Pago de servicio</div></div></div>
+          <div class="tx-item" role="listitem"><div class="tx-icon ti-g">&#128200;</div><div class="tx-desc"><div class="tx-name">Rendimiento cuenta de ahorro</div><div class="tx-date">19 mayo 2026 &middot; Abono automatico</div></div><div><div class="tx-amount tx-pos">+$84.000</div><div class="tx-status">Rendimiento 4.2% E.A.</div></div></div>
+        </div>
+        <div style="text-align:center;margin-top:20px"><button class="btn btn-ghost" aria-label="Descargar extracto PDF">&#128196; Descargar extracto PDF</button></div>
+      </div>
+    </div>
+
+    <!-- ── SOPORTE ── -->
+    <div id="panel-soporte" class="dash-panel">
+      <h2 style="font-family:Syne,sans-serif;font-size:1.3rem;font-weight:800;color:var(--white);margin-bottom:8px">Centro de Ayuda y Emergencias</h2>
+      <p style="color:var(--text-muted);font-size:13px;margin-bottom:24px">Lineas de atencion, reporte de fraude y soporte 24/7 para Juan Nicolas Acevedo Lopez.</p>
+
+      <div style="background:linear-gradient(135deg,rgba(255,107,74,.1),rgba(255,107,74,.04));border:1px solid rgba(255,107,74,.3);border-radius:var(--r-xl);padding:28px;margin-bottom:24px">
+        <h3 style="font-family:Syne,sans-serif;font-size:1.1rem;font-weight:800;color:#FF9C9C;margin-bottom:12px">&#128680; Emergencias &mdash; Respuesta inmediata 24/7</h3>
+        <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:20px;line-height:1.7">Si sospechas fraude, robo de tarjeta o acceso no autorizado, actua de inmediato. Nuestro equipo de seguridad esta disponible los 365 dias del anio.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+          <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-md);padding:16px"><div style="font-size:11px;color:rgba(255,107,74,.9);margin-bottom:4px;font-weight:700;text-transform:uppercase;letter-spacing:1px">&#128308; Robo / Perdida tarjeta</div><div style="font-family:Syne,sans-serif;font-size:1.2rem;font-weight:700;color:#fff">01 8000 912 911</div><div style="font-size:11px;color:var(--text-muted);margin-top:4px">Bloqueo inmediato &middot; Gratuito</div></div>
+          <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-md);padding:16px"><div style="font-size:11px;color:rgba(255,107,74,.9);margin-bottom:4px;font-weight:700;text-transform:uppercase;letter-spacing:1px">&#128308; Reporte de fraude</div><div style="font-family:Syne,sans-serif;font-size:1rem;font-weight:700;color:#fff">fraude@bancojn.com.co</div><div style="font-size:11px;color:var(--text-muted);margin-top:4px">Respuesta en menos de 1 hora</div></div>
+          <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-md);padding:16px"><div style="font-size:11px;color:rgba(255,107,74,.9);margin-bottom:4px;font-weight:700;text-transform:uppercase;letter-spacing:1px">&#128308; Bloqueo de cuenta</div><div style="font-family:Syne,sans-serif;font-size:.95rem;font-weight:700;color:#fff">Perfil &rarr; Seguridad &rarr; Bloquear</div><div style="font-size:11px;color:var(--text-muted);margin-top:4px">Bloqueo en segundos desde la app</div></div>
+        </div>
+      </div>
+
+      <div class="support-grid">
+        <div class="support-card"><h3>&#128222; Lineas de atencion</h3><div class="sup-item"><div class="sup-label">Atencion general (gratuita)</div><div class="sup-val ac">01 8000 912 345</div></div><div class="sup-item"><div class="sup-label">WhatsApp bancario</div><div class="sup-val tl">+57 300 JN BANCO</div></div><div class="sup-item"><div class="sup-label">Horario Lun&ndash;Vie</div><div class="sup-val">7:00 AM &ndash; 10:00 PM</div></div><div class="sup-item"><div class="sup-label">Horario Sab&ndash;Dom</div><div class="sup-val">8:00 AM &ndash; 8:00 PM</div></div><div class="sup-item"><div class="sup-label">Emergencias</div><div class="sup-val co">24/7 los 365 dias</div></div></div>
+        <div class="support-card"><h3>&#128172; Soporte tecnico</h3><div class="sup-item"><div class="sup-label">Chat en vivo (app)</div><div class="sup-val tl">Disponible ahora &rarr;</div></div><div class="sup-item"><div class="sup-label">Correo soporte</div><div class="sup-val">soporte@bancojn.com.co</div></div><div class="sup-item"><div class="sup-label">Problemas con la app</div><div class="sup-val">tech@bancojn.com.co</div></div><div class="sup-item"><div class="sup-label">Tiempo de respuesta</div><div class="sup-val ac">Menos de 2 horas habiles</div></div></div>
+        <div class="support-card"><h3>&#127963;&#65039; Tramites oficiales</h3><div class="sup-item"><div class="sup-label">Defensor del consumidor</div><div class="sup-val">defensor@bancojn.com.co</div></div><div class="sup-item"><div class="sup-label">Superintendencia Fin. (SFC)</div><div class="sup-val">superfinanciera.gov.co</div></div><div class="sup-item"><div class="sup-label">FOGAFIN</div><div class="sup-val">fogafin.gov.co</div></div></div>
+        <div class="support-card"><h3>&#128272; Seguridad bancaria</h3><div class="sup-item"><div class="sup-label">Estado del sistema</div><div class="sup-val tl">&#9989; Operando con normalidad</div></div><div class="sup-item"><div class="sup-label">Ultima verificacion</div><div class="sup-val">Hoy, 07:00 AM</div></div><div class="sup-item"><div class="sup-label">Reportar vulnerabilidad</div><div class="sup-val">security@bancojn.com.co</div></div><div class="sup-item"><div class="sup-label">Cifrado de datos</div><div class="sup-val ac">AES-256 &middot; TLS 1.3</div></div></div>
+      </div>
+      <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn btn-accent" onclick="speak('Linea de emergencias Banco Jn: 01 8000 912 911. Para fraude o robo de tarjeta llame de inmediato. Disponible 24 horas.')" aria-label="Escuchar contactos de emergencia en voz alta">&#128266; Escuchar contactos de emergencia</button>
+        <button class="btn btn-ghost" style="border-color:rgba(255,107,74,.4);color:#FF9C9C" aria-label="Bloquear cuenta de inmediato">&#128274; Bloquear mi cuenta ahora</button>
+      </div>
+    </div>
+
+    <!-- ── PERFIL ── -->
+    <div id="panel-perfil" class="dash-panel">
+      <h2 style="font-family:Syne,sans-serif;font-size:1.3rem;font-weight:800;color:var(--white);margin-bottom:24px">Mi perfil</h2>
+      <div class="dash-widget">
+        <div class="profile-header">
+          <div class="profile-avatar" aria-hidden="true">JN<br/>AL</div>
+          <div>
+            <div class="profile-name">Juan Nicolas Acevedo Lopez</div>
+            <div class="profile-detail">Cuenta Premium &middot; Cliente desde enero 2023</div>
+            <div style="margin-top:8px;display:inline-flex;align-items:center;gap:6px;background:var(--accent-glow);border:1px solid rgba(200,241,53,.2);border-radius:100px;padding:4px 14px"><span style="font-size:12px;color:var(--accent)">&#10022; Perfil verificado</span></div>
+          </div>
+        </div>
+        <div class="profile-grid">
+          <div class="pf-field"><div class="pf-label">Nombre completo</div><div class="pf-val">Juan Nicolas Acevedo Lopez</div></div>
+          <div class="pf-field"><div class="pf-label">Correo electronico</div><div class="pf-val">juan.acevedo@email.com</div></div>
+          <div class="pf-field"><div class="pf-label">Celular</div><div class="pf-val">+57 310 482 9031</div></div>
+          <div class="pf-field"><div class="pf-label">Numero de cuenta</div><div class="pf-val">CC &middot; 0042-3821-7890</div></div>
+          <div class="pf-field"><div class="pf-label">Ciudad de residencia</div><div class="pf-val">Bogota, D.C.</div></div>
+          <div class="pf-field"><div class="pf-label">Segmento</div><div class="pf-val">Premium &middot; Ingresos altos</div></div>
+        </div>
+        <button class="btn btn-ghost" style="margin-top:20px" aria-label="Editar informacion de perfil">&#9998;&#65039; Editar informacion</button>
+      </div>
+    </div>
+
+    <!-- ── CONFIGURACION ── -->
+    <div id="panel-config" class="dash-panel">
+      <h2 style="font-family:Syne,sans-serif;font-size:1.3rem;font-weight:800;color:var(--white);margin-bottom:24px">Configuracion</h2>
+      <div class="dash-widget">
+        <div class="cfg-row"><div><div class="cfg-info-title">Notificaciones push</div><div class="cfg-info-sub">Alertas de movimientos en tiempo real</div></div><div class="toggle" style="background:var(--accent)" role="switch" aria-checked="true" aria-label="Notificaciones push" onclick="toggleCfg(this)"><div class="toggle-thumb" style="background:white;right:2px;left:auto"></div></div></div>
+        <div class="cfg-row"><div><div class="cfg-info-title">Autenticacion biometrica</div><div class="cfg-info-sub">Face ID / Huella digital para ingresar</div></div><div class="toggle" style="background:var(--accent)" role="switch" aria-checked="true" aria-label="Biometria" onclick="toggleCfg(this)"><div class="toggle-thumb" style="background:white;right:2px;left:auto"></div></div></div>
+        <div class="cfg-row"><div><div class="cfg-info-title">Alertas de seguridad por email</div><div class="cfg-info-sub">Notificacion de accesos inusuales</div></div><div class="toggle" style="background:var(--accent)" role="switch" aria-checked="true" aria-label="Alertas email" onclick="toggleCfg(this)"><div class="toggle-thumb" style="background:white;right:2px;left:auto"></div></div></div>
+        <div class="cfg-row"><div><div class="cfg-info-title">Extractos digitales mensuales</div><div class="cfg-info-sub">Recibir extracto mensual al correo</div></div><div class="toggle" style="background:rgba(255,255,255,.15)" role="switch" aria-checked="false" aria-label="Extractos digitales" onclick="toggleCfg(this)"><div class="toggle-thumb" style="background:rgba(255,255,255,.5);left:2px;right:auto"></div></div></div>
+        <div style="margin-top:24px;padding-top:24px;border-top:1px solid var(--border)">
+          <button class="btn btn-ghost" style="color:#FF6B4A;border-color:rgba(255,107,74,.3)" onclick="confirmLogout()">&#128694; Cerrar sesion en todos los dispositivos</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ═══ MODAL: CONFIRMAR TRANSFERENCIA / PAGO ═══ -->
+<div id="modal-confirm" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="mc-title" aria-describedby="mc-body">
+  <div class="modal-box">
+    <div class="modal-icon" id="mc-icon" aria-hidden="true">&#128272;</div>
+    <h2 class="modal-title" id="mc-title">Confirmar operacion</h2>
+    <div class="modal-body" id="mc-body">Esta seguro de realizar esta operacion?</div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost btn-full" onclick="rejectOp()" id="mc-no">No, cancelar</button>
+      <button class="btn btn-accent btn-full" onclick="confirmOp()" id="mc-yes">Si, confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: PAGO DE SERVICIO (ingreso de monto) ═══ -->
+<div id="modal-svc" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="ms-title">
+  <div class="modal-box">
+    <div class="modal-icon" id="ms-icon" aria-hidden="true">&#128161;</div>
+    <h2 class="modal-title" id="ms-title">Pago de servicio</h2>
+    <div class="modal-body" id="ms-body" style="margin-bottom:16px"></div>
+    <div class="fg" style="margin-bottom:16px">
+      <label class="fl" for="svc-amt-input">Valor a pagar</label>
+      <div class="inp-grp"><span class="inp-pre" aria-hidden="true">$</span><input type="number" id="svc-amt-input" class="form-input inp-amount" placeholder="0" min="1000" step="1000" /></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost btn-full" onclick="closeSvcModal()">Cancelar</button>
+      <button class="btn btn-accent btn-full" onclick="confirmSvcModal()">Continuar &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: CERRAR SESION ═══ -->
+<div id="modal-logout" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="ml-title">
+  <div class="modal-box">
+    <div class="modal-icon" aria-hidden="true">&#128075;</div>
+    <h2 class="modal-title" id="ml-title">Estas seguro de cerrar sesion?</h2>
+    <div class="modal-body">Tu sesion en <strong style="color:var(--white)">Banco Jn</strong> se cerrara de forma segura en todos los dispositivos conectados.</div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost btn-full" onclick="closeModal('modal-logout')">No, quedarme</button>
+      <button class="btn btn-accent btn-full" onclick="doLogout()">Si, cerrar sesion</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ JAVASCRIPT ═══════════════ -->
+<script>
+// ─── STATE ───────────────────────────────────────────────
+var balance = 20000000;   // $20.000.000 inicial
+var pendingOp = {};
+var pendingSvc = {};
+var fontLevel = 0;
+var voiceOn = false;
+var speechSynth = window.speechSynthesis || null;
+
+// ─── VIEWS ───────────────────────────────────────────────
+function showView(name) {
+  document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
+  var el = document.getElementById("view-" + name);
+  if(el) el.classList.add("active");
+  window.scrollTo(0,0);
+  updateScrollBtn();
+}
+function showDash() { showView("dashboard"); renderChart(); }
+
+// ─── AUTH ─────────────────────────────────────────────────
+function handleLogin(e) {
+  e.preventDefault();
+  var em = document.getElementById("l-email").value;
+  var pw = document.getElementById("l-pass").value;
+  var err = document.getElementById("login-err");
+  if(em && pw.length >= 4) { err.style.display="none"; showDash(); }
+  else { err.style.display="flex"; }
+}
+function handleRegister(e) { e.preventDefault(); showDash(); }
+
+// ─── LANDING TABS ─────────────────────────────────────────
+function switchTab(name) {
+  document.querySelectorAll(".tab-btn").forEach(function(b){ b.classList.remove("active"); b.setAttribute("aria-selected","false"); });
+  document.querySelectorAll(".tab-panel").forEach(function(p){ p.classList.remove("active"); });
+  var btn = document.getElementById("tbtn-"+name);
+  var pan = document.getElementById("tab-"+name);
+  if(btn){ btn.classList.add("active"); btn.setAttribute("aria-selected","true"); }
+  if(pan) pan.classList.add("active");
+}
+
+// ─── FAQ ──────────────────────────────────────────────────
+function toggleFaq(btn) {
+  var item = btn.closest(".faq-item");
+  var isOpen = item.classList.contains("open");
+  document.querySelectorAll(".faq-item").forEach(function(i){
+    i.classList.remove("open");
+    i.querySelector("button").setAttribute("aria-expanded","false");
+  });
+  if(!isOpen){ item.classList.add("open"); btn.setAttribute("aria-expanded","true"); }
+}
+
+// ─── CONTACT FORM ─────────────────────────────────────────
+function handleContact(e) {
+  e.preventDefault();
+  var ok = document.getElementById("contact-ok");
+  ok.style.display="flex";
+  e.target.reset();
+  setTimeout(function(){ ok.style.display="none"; }, 5000);
+}
+
+// ─── DASHBOARD PANELS ─────────────────────────────────────
+function switchPanel(name, btn) {
+  document.querySelectorAll(".dash-panel").forEach(function(p){ p.classList.remove("active"); });
+  document.querySelectorAll(".dash-nav-item").forEach(function(b){ b.classList.remove("active"); b.removeAttribute("aria-current"); });
+  var panel = document.getElementById("panel-"+name);
+  if(panel) panel.classList.add("active");
+  if(btn){ btn.classList.add("active"); btn.setAttribute("aria-current","page"); }
+  var dm = document.getElementById("dash-main");
+  if(dm) dm.scrollTo(0,0);
+  if(name==="inicio") renderChart();
+}
+
+function gotoPanel(name) {
+  var btns = document.querySelectorAll(".dash-nav-item");
+  var found = null;
+  btns.forEach(function(b){ if(b.textContent.trim().toLowerCase().indexOf(name.substring(0,4).toLowerCase())>=0) found=b; });
+  switchPanel(name, found);
+}
+
+// ─── BALANCE ──────────────────────────────────────────────
+function updateBalance() {
+  var el = document.getElementById("bal-int");
+  if(el) el.textContent = Math.floor(balance).toLocaleString("es-CO");
+}
+
+// ─── NOW TIMESTAMP ────────────────────────────────────────
+function nowStr() {
+  var d = new Date();
+  var months = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  var hh = d.getHours().toString().padStart(2,"0");
+  var mm = d.getMinutes().toString().padStart(2,"0");
+  return d.getDate()+" "+months[d.getMonth()]+" 2026 · "+hh+":"+mm;
+}
+
+// ─── ADD TRANSACTION TO LISTS ─────────────────────────────
+function addTx(iconHtml, iconClass, name, date, amountStr, amountClass, status) {
+  var html = "<div class='tx-item' role='listitem'>"+
+    "<div class='tx-icon "+iconClass+"' aria-hidden='true'>"+iconHtml+"</div>"+
+    "<div class='tx-desc'><div class='tx-name'>"+name+"</div><div class='tx-date'>"+date+"</div></div>"+
+    "<div><div class='tx-amount "+amountClass+"'>"+amountStr+"</div><div class='tx-status'>"+status+"</div></div>"+
+    "</div>";
+  var h = document.getElementById("home-txs");
+  var f = document.getElementById("full-txs");
+  if(h) h.insertAdjacentHTML("afterbegin", html);
+  if(f) f.insertAdjacentHTML("afterbegin", html);
+}
+
+// ─── TRANSFER ─────────────────────────────────────────────
+function setAmt(v) {
+  var el = document.getElementById("t-amount");
+  if(el) el.value = v;
+}
+
+function doTransfer() {
+  var amount = parseFloat(document.getElementById("t-amount").value) || 0;
+  var recipient = (document.getElementById("t-recipient").value || "").trim();
+  var bank = document.getElementById("t-bank").value;
+  var alertEl = document.getElementById("tx-alert");
+  alertEl.innerHTML = "";
+
+  if(!recipient){
+    alertEl.innerHTML = "<div class='alert-box alert-err' role='alert'>&#9888;&#65039; Por favor ingresa el destinatario.</div>";
+    return;
+  }
+  if(amount < 1000){
+    alertEl.innerHTML = "<div class='alert-box alert-err' role='alert'>&#9888;&#65039; El monto minimo es $1.000.</div>";
+    return;
+  }
+  if(amount > balance){
+    alertEl.innerHTML = "<div class='alert-box alert-err' role='alert'>&#10060; Saldo insuficiente. Saldo disponible: $"+Math.floor(balance).toLocaleString("es-CO")+"</div>";
+    return;
+  }
+
+  pendingOp = {
+    type:"transfer", amount:amount,
+    name: "Transferencia → "+recipient,
+    icon:"&#128228;", iconClass:"ti-r",
+    status:"Enviado"
+  };
+
+  document.getElementById("mc-icon").innerHTML = "&#128272;";
+  document.getElementById("mc-title").textContent = "Confirmar transferencia";
+  document.getElementById("mc-body").innerHTML =
+    "¿Esta seguro de realizar la transferencia?<br/>"+
+    "<strong style='color:var(--white);font-family:Syne,sans-serif;font-size:1.05rem'>$"+
+    amount.toLocaleString("es-CO")+"</strong><br/>"+
+    "a <strong style='color:var(--white)'>"+recipient+"</strong> &middot; "+bank;
+
+  openModal("modal-confirm");
+  setTimeout(function(){ document.getElementById("mc-yes").focus(); }, 100);
+}
+
+// ─── SERVICE PAYMENT ──────────────────────────────────────
+function openSvcModal(name, iconHtml, detail) {
+  pendingSvc = { name:name, icon:iconHtml, detail:detail };
+  document.getElementById("ms-icon").innerHTML = iconHtml;
+  document.getElementById("ms-title").textContent = "Pago de "+name;
+  document.getElementById("ms-body").innerHTML =
+    "<strong style='color:var(--white)'>"+name+"</strong><br/><span style='font-size:13px'>"+detail+"</span>";
+  document.getElementById("svc-amt-input").value = "";
+  openModal("modal-svc");
+  setTimeout(function(){ document.getElementById("svc-amt-input").focus(); }, 150);
+}
+
+function closeSvcModal() { closeModal("modal-svc"); }
+
+function confirmSvcModal() {
+  var amount = parseFloat(document.getElementById("svc-amt-input").value) || 0;
+  if(amount < 1000){
+    document.getElementById("svc-amt-input").style.borderColor="rgba(255,107,74,.7)";
+    setTimeout(function(){ document.getElementById("svc-amt-input").style.borderColor=""; }, 2000);
+    return;
+  }
+  if(amount > balance){
+    document.getElementById("tx-alert").innerHTML =
+      "<div class='alert-box alert-err' role='alert'>&#10060; Saldo insuficiente para este pago.</div>";
+    closeModal("modal-svc"); return;
+  }
+  closeModal("modal-svc");
+
+  pendingOp = {
+    type:"service", amount:amount,
+    name:"Pago "+pendingSvc.name,
+    icon:pendingSvc.icon,
+    iconClass:"ti-o",
+    status:"Pago de servicio"
+  };
+
+  document.getElementById("mc-icon").innerHTML = pendingSvc.icon;
+  document.getElementById("mc-title").textContent = "Confirmar pago de servicio";
+  document.getElementById("mc-body").innerHTML =
+    "¿Esta seguro de realizar el pago?<br/>"+
+    "<strong style='color:var(--white);font-family:Syne,sans-serif;font-size:1.05rem'>$"+
+    amount.toLocaleString("es-CO")+"</strong><br/>"+
+    "a <strong style='color:var(--white)'>"+pendingSvc.name+"</strong>";
+
+  openModal("modal-confirm");
+  setTimeout(function(){ document.getElementById("mc-yes").focus(); }, 100);
+}
+
+// ─── CONFIRM / REJECT ─────────────────────────────────────
+function confirmOp() {
+  closeModal("modal-confirm");
+  balance -= pendingOp.amount;
+  updateBalance();
+
+  var label = pendingOp.type==="service" ? "Pago exitoso" : "Transferencia exitosa";
+  var alertEl = document.getElementById("tx-alert");
+  alertEl.innerHTML =
+    "<div class='alert-box alert-ok' role='status' aria-live='assertive'>"+
+    "&#9989; "+label+"! Se debitaron <strong>$"+pendingOp.amount.toLocaleString("es-CO")+
+    "</strong>. Nuevo saldo: <strong>$"+Math.floor(balance).toLocaleString("es-CO")+"</strong>.</div>";
+
+  addTx(
+    pendingOp.icon, pendingOp.iconClass,
+    pendingOp.name, nowStr(),
+    "-$"+pendingOp.amount.toLocaleString("es-CO"),
+    "tx-neg", pendingOp.status
+  );
+
+  // Clear transfer form
+  if(pendingOp.type==="transfer"){
+    document.getElementById("t-amount").value="";
+    document.getElementById("t-recipient").value="";
+    if(document.getElementById("t-note")) document.getElementById("t-note").value="";
+  }
+
+  setTimeout(function(){ alertEl.innerHTML=""; }, 7000);
+
+  if(voiceOn) speak("Operacion exitosa. Se debitaron "+pendingOp.amount.toLocaleString("es-CO")+" pesos. Tu saldo actual es "+Math.floor(balance).toLocaleString("es-CO")+" pesos.");
+  pendingOp = {};
+}
+
+function rejectOp() {
+  closeModal("modal-confirm");
+  var alertEl = document.getElementById("tx-alert");
+  alertEl.innerHTML =
+    "<div class='alert-box alert-err' role='status' aria-live='polite'>"+
+    "&#128683; Transferencia rechazada. No se realizo ningun movimiento en tu cuenta.</div>";
+  setTimeout(function(){ alertEl.innerHTML=""; }, 4000);
+}
+
+// ─── LOGOUT ───────────────────────────────────────────────
+function confirmLogout() {
+  openModal("modal-logout");
+  setTimeout(function(){ document.querySelector("#modal-logout .btn-ghost").focus(); }, 100);
+}
+function doLogout() { closeModal("modal-logout"); showView("landing"); }
+
+// ─── MODAL HELPERS ────────────────────────────────────────
+function openModal(id){ document.getElementById(id).classList.add("open"); }
+function closeModal(id){ document.getElementById(id).classList.remove("open"); }
+
+// Click outside to close
+["modal-confirm","modal-svc","modal-logout"].forEach(function(id){
+  document.getElementById(id).addEventListener("click", function(e){
+    if(e.target===this){
+      if(id==="modal-confirm") rejectOp();
+      else closeModal(id);
+    }
+  });
+});
+
+document.addEventListener("keydown", function(e){
+  if(e.key==="Escape"){
+    if(document.getElementById("modal-confirm").classList.contains("open")) rejectOp();
+    closeModal("modal-svc");
+    closeModal("modal-logout");
+  }
+});
+
+// ─── CONFIG TOGGLE ────────────────────────────────────────
+function toggleCfg(el) {
+  var on = el.getAttribute("aria-checked")==="true";
+  var thumb = el.querySelector(".toggle-thumb");
+  if(on){
+    el.style.background="rgba(255,255,255,.15)";
+    el.setAttribute("aria-checked","false");
+    thumb.style.left="2px"; thumb.style.right="auto";
+    thumb.style.background="rgba(255,255,255,.5)";
+  } else {
+    el.style.background="var(--accent)";
+    el.setAttribute("aria-checked","true");
+    thumb.style.right="2px"; thumb.style.left="auto";
+    thumb.style.background="white";
+  }
+}
+
+// ─── CHART ────────────────────────────────────────────────
+function renderChart() {
+  var data = [
+    {l:"Ene",v:2100000,c:"rgba(200,241,53,.55)"},
+    {l:"Feb",v:1890000,c:"rgba(200,241,53,.55)"},
+    {l:"Mar",v:4120000,c:"rgba(255,107,74,.7)"},
+    {l:"Abr",v:3100000,c:"rgba(200,241,53,.55)"},
+    {l:"May",v:2847600,c:"rgba(200,241,53,.9)"},
+    {l:"Jun",v:2600000,c:"rgba(0,212,168,.4)"}
+  ];
+  var max = Math.max.apply(null, data.map(function(d){ return d.v; }));
+  var el = document.getElementById("chart");
+  if(!el) return;
+  el.innerHTML = data.map(function(d){
+    var h = Math.round((d.v/max)*100);
+    return "<div class='cb-wrap'>"+
+      "<div class='cb-bar' style='height:"+h+"px;background:"+d.c+"' aria-label='"+d.l+": $"+Math.round(d.v/1000).toLocaleString("es-CO")+" mil'></div>"+
+      "<span class='cb-label'>"+d.l+"</span></div>";
+  }).join("");
+}
+
+// ─── ACCESSIBILITY TOOLBAR ────────────────────────────────
+
+// 1. HIGH CONTRAST
+function toggleContrast() {
+  document.body.classList.toggle("hc");
+  var on = document.body.classList.contains("hc");
+  var btn = document.getElementById("btn-contrast");
+  btn.setAttribute("aria-pressed", String(on));
+  btn.classList.toggle("on", on);
+  if(voiceOn) speak(on ? "Modo alto contraste activado" : "Modo alto contraste desactivado");
+}
+
+// 2 & 3. FONT SIZE
+function changeFont(dir) {
+  fontLevel = Math.max(-3, Math.min(5, fontLevel + dir));
+  var size = 16 + (fontLevel * 1.5);
+  document.documentElement.style.fontSize = size + "px";
+  if(voiceOn) speak("Tamano de letra " + (dir > 0 ? "aumentado" : "reducido") + " a " + Math.round(size) + " puntos");
+}
+
+// 4. VOICE
+function speak(text) {
+  if(!text || !speechSynth) return;
+  speechSynth.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = "es-CO"; u.rate = 0.95; u.pitch = 1;
+  speechSynth.speak(u);
+}
+
+function toggleVoice() {
+  voiceOn = !voiceOn;
+  var btn = document.getElementById("btn-voice");
+  btn.setAttribute("aria-pressed", String(voiceOn));
+  btn.classList.toggle("on", voiceOn);
+  if(voiceOn) {
+    speak("Lectura de voz activada. Banco Jn. Portal de Juan Nicolas Acevedo Lopez. Saldo disponible: " +
+      Math.floor(balance).toLocaleString("es-CO") + " pesos.");
+  } else {
+    if(speechSynth) speechSynth.cancel();
+  }
+}
+
+// hover read on voice mode
+var voiceTimer = null;
+document.addEventListener("mouseover", function(e) {
+  if(!voiceOn) return;
+  var el = e.target.closest("[aria-label]");
+  if(el && el.getAttribute("aria-label")) {
+    clearTimeout(voiceTimer);
+    voiceTimer = setTimeout(function(){ speak(el.getAttribute("aria-label")); }, 900);
+  }
+});
+
+// ─── SCROLL TO TOP ────────────────────────────────────────
+function updateScrollBtn() {
+  var btn = document.getElementById("scroll-top");
+  if(!btn) return;
+  var dm = document.getElementById("dash-main");
+  var dashScrolled = dm ? dm.scrollTop > 200 : false;
+  var pageScrolled = (window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0) > 220;
+  if(pageScrolled || dashScrolled) {
+    btn.classList.add("show");
+  } else {
+    btn.classList.remove("show");
+  }
+}
+
+function goToTop() {
+  // Scroll the main window
+  try {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch(e) {
+    window.scrollTo(0, 0);
+  }
+  // Also scroll the dashboard inner panel if active
+  var dm = document.getElementById("dash-main");
+  if(dm) {
+    try { dm.scrollTo({ top: 0, behavior: "smooth" }); }
+    catch(e) { dm.scrollTop = 0; }
+  }
+  // Also scroll any active view to top
+  var activeView = document.querySelector(".view.active");
+  if(activeView) {
+    try { activeView.scrollTo({ top: 0, behavior: "smooth" }); }
+    catch(e) { activeView.scrollTop = 0; }
+  }
+}
+
+window.addEventListener("scroll", updateScrollBtn, { passive: true });
+window.addEventListener("touchmove", updateScrollBtn, { passive: true });
+
+(function attachDashScroll() {
+  var dm = document.getElementById("dash-main");
+  if(dm) {
+    dm.addEventListener("scroll", updateScrollBtn, { passive: true });
+  } else {
+    // Retry after DOM is ready
+    setTimeout(attachDashScroll, 500);
+  }
+})();
+
+// Poll every 300ms as fallback for any scroll container
+setInterval(updateScrollBtn, 300);
+
+// ─── INIT ─────────────────────────────────────────────────
+updateBalance();
+renderChart();
+</script>
+</body>
+</html>

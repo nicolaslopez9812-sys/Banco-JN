@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Blog de educación financiera de Banco Jn. Aprende sobre ahorro, inversión, crédito y finanzas personales con expertos." />
+  <meta name="keywords" content="educación financiera, ahorro, inversión, crédito, finanzas personales, Colombia" />
+  <title>Blog Financiero — Banco Jn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink: #0A0A14;
+      --surface: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.08);
+      --accent: #C8F135;
+      --accent-glow: rgba(200,241,53,0.12);
+      --teal: #00D4A8;
+      --white: #fff;
+      --muted: rgba(240,239,232,0.5);
+      --text: #F0EFE8;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-xl: 32px;
+      --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--ink); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+    /* NAV */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 68px;
+      background: rgba(10,10,20,0.9); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-text { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 20px; color: var(--white); }
+    .logo-text span { color: var(--accent); }
+    .nav-back { display: flex; align-items: center; gap: 8px; color: var(--muted); text-decoration: none; font-size: 14px; transition: color var(--transition); }
+    .nav-back:hover { color: var(--white); }
+
+    /* HERO */
+    .blog-hero {
+      padding: 120px 5vw 64px;
+      background: linear-gradient(to bottom, rgba(200,241,53,0.05) 0%, transparent 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .blog-hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-glow); border: 1px solid rgba(200,241,53,0.2); border-radius: 100px; padding: 5px 14px; font-size: 12px; color: var(--accent); font-weight: 500; margin-bottom: 20px; }
+    .blog-hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; line-height: 1.1; letter-spacing: -1px; color: var(--white); margin-bottom: 16px; }
+    .blog-hero p { font-size: 1rem; color: var(--muted); max-width: 500px; }
+
+    /* CATEGORIES */
+    .categories { display: flex; gap: 10px; flex-wrap: wrap; padding: 32px 5vw; border-bottom: 1px solid var(--border); }
+    .cat-btn { padding: 8px 20px; border-radius: 100px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-size: 13px; cursor: pointer; transition: all var(--transition); font-family: 'DM Sans', sans-serif; }
+    .cat-btn:hover, .cat-btn.active { background: var(--accent-glow); border-color: rgba(200,241,53,0.3); color: var(--accent); }
+
+    /* FEATURED */
+    .featured-section { padding: 56px 5vw; }
+    .featured-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+    .featured-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl);
+      padding: 36px; cursor: pointer; transition: all var(--transition); position: relative; overflow: hidden;
+    }
+    .featured-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent); opacity: 0; transition: opacity var(--transition); }
+    .featured-card:hover { border-color: rgba(200,241,53,0.2); transform: translateY(-3px); }
+    .featured-card:hover::before { opacity: 1; }
+    .article-category { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+    .article-title { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--white); line-height: 1.25; margin-bottom: 12px; }
+    .featured-card .article-title { font-size: 1.8rem; }
+    .article-excerpt { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+    .article-meta { display: flex; align-items: center; gap: 14px; font-size: 12px; color: var(--muted); }
+    .article-meta-avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--accent-glow); border: 1px solid rgba(200,241,53,0.2); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--accent); flex-shrink: 0; }
+    .article-read-time { background: rgba(255,255,255,0.06); border-radius: 100px; padding: 3px 10px; }
+    .side-cards { display: flex; flex-direction: column; gap: 16px; }
+    .side-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px; cursor: pointer; transition: all var(--transition); }
+    .side-card:hover { border-color: rgba(200,241,53,0.2); background: rgba(255,255,255,0.06); }
+    .side-card .article-title { font-size: 1rem; margin-bottom: 8px; }
+    .side-card .article-excerpt { font-size: 13px; margin-bottom: 14px; }
+
+    /* GRID ARTICLES */
+    .articles-section { padding: 0 5vw 80px; }
+    .articles-section-title { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800; color: var(--white); margin-bottom: 24px; }
+    .articles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+    .article-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 26px; cursor: pointer; transition: all var(--transition); }
+    .article-card:hover { border-color: rgba(200,241,53,0.2); transform: translateY(-2px); }
+    .article-card .article-title { font-size: 1.05rem; margin-bottom: 10px; }
+    .article-card .article-excerpt { font-size: 13px; margin-bottom: 16px; }
+    .article-tag-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .article-tag { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 100px; padding: 3px 10px; font-size: 11px; color: var(--muted); }
+
+    /* NEWSLETTER */
+    .newsletter { margin: 0 5vw 80px; background: linear-gradient(135deg, rgba(200,241,53,0.08), rgba(0,212,168,0.05)); border: 1px solid rgba(200,241,53,0.15); border-radius: var(--radius-xl); padding: 48px; text-align: center; }
+    .newsletter h2 { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--white); margin-bottom: 12px; }
+    .newsletter p { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+    .newsletter-form { display: flex; gap: 12px; max-width: 480px; margin: 0 auto; }
+    .newsletter-input { flex: 1; background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 18px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--white); outline: none; transition: border-color var(--transition); }
+    .newsletter-input::placeholder { color: rgba(255,255,255,0.25); }
+    .newsletter-input:focus { border-color: rgba(200,241,53,0.4); }
+    .btn-accent { background: var(--accent); color: #0A0A14; border: none; border-radius: var(--radius-md); padding: 14px 28px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: all var(--transition); white-space: nowrap; }
+    .btn-accent:hover { background: #9EC019; transform: translateY(-1px); }
+
+    /* MODAL ARTICLE */
+    .modal-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 40px 20px; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal-article { background: #131320; border: 1px solid var(--border); border-radius: var(--radius-xl); max-width: 720px; width: 100%; padding: 48px; position: relative; transform: translateY(20px); transition: transform 0.3s; }
+    .modal-overlay.open .modal-article { transform: translateY(0); }
+    .modal-close { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.08); border: none; border-radius: 50%; width: 36px; height: 36px; cursor: pointer; color: var(--muted); font-size: 18px; display: flex; align-items: center; justify-content: center; transition: all var(--transition); }
+    .modal-close:hover { background: rgba(255,255,255,0.15); color: var(--white); }
+    .modal-article-cat { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+    .modal-article h2 { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--white); line-height: 1.2; margin-bottom: 16px; }
+    .modal-article-meta { display: flex; align-items: center; gap: 14px; font-size: 12px; color: var(--muted); margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+    .modal-article-body h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--white); margin: 28px 0 12px; }
+    .modal-article-body p { font-size: 15px; color: rgba(240,239,232,0.75); line-height: 1.8; margin-bottom: 16px; }
+    .modal-article-body ul { padding-left: 20px; margin-bottom: 16px; }
+    .modal-article-body ul li { font-size: 15px; color: rgba(240,239,232,0.75); line-height: 1.8; margin-bottom: 8px; }
+    .highlight-box { background: var(--accent-glow); border: 1px solid rgba(200,241,53,0.2); border-radius: var(--radius-md); padding: 20px 24px; margin: 24px 0; }
+    .highlight-box p { color: var(--accent) !important; font-weight: 500; margin: 0; }
+
+    /* FOOTER SIMPLE */
+    .blog-footer { padding: 40px 5vw; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .blog-footer p { font-size: 12px; color: var(--muted); }
+
+    @media (max-width: 900px) {
+      .featured-grid { grid-template-columns: 1fr; }
+      .newsletter-form { flex-direction: column; }
+    }
+    @media (max-width: 640px) {
+      .featured-card { padding: 24px; }
+      .modal-article { padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav" role="navigation" aria-label="Navegación del blog">
+  <a href="index.html" class="nav-logo" aria-label="Volver a Banco Jn">
+    <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <rect width="36" height="36" rx="10" fill="#C8F135"/>
+      <path d="M10 26V14C10 12.9 10.9 12 12 12H18C20.2 12 22 13.8 22 16C22 17.1 21.5 18.1 20.7 18.8C22.1 19.5 23 20.9 23 22.5C23 24.9 21.1 26.7 18.7 26.7H12C10.9 26.7 10 25.8 10 24.7" stroke="#0A0A14" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M10 19H19" stroke="#0A0A14" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="27" cy="12" r="3" fill="#0A0A14"/>
+    </svg>
+    <span class="logo-text">Banco<span>Jn</span></span>
+  </a>
+  <a href="index.html" class="nav-back" aria-label="Volver al sitio principal">← Volver al sitio</a>
+</nav>
+
+<!-- HERO -->
+<header class="blog-hero" role="banner">
+  <div class="blog-hero-eyebrow" aria-hidden="true">✦ Educación financiera</div>
+  <h1>Finanzas que se entienden.<br/>Decisiones que transforman.</h1>
+  <p>Artículos, guías y herramientas escritas por expertos para que tu dinero trabaje inteligentemente para ti.</p>
+</header>
+
+<!-- CATEGORIES -->
+<nav class="categories" aria-label="Categorías del blog">
+  <button class="cat-btn active" onclick="filterCat(this,'todos')" aria-pressed="true">Todos</button>
+  <button class="cat-btn" onclick="filterCat(this,'ahorro')" aria-pressed="false">💰 Ahorro</button>
+  <button class="cat-btn" onclick="filterCat(this,'inversion')" aria-pressed="false">📈 Inversión</button>
+  <button class="cat-btn" onclick="filterCat(this,'credito')" aria-pressed="false">💳 Crédito</button>
+  <button class="cat-btn" onclick="filterCat(this,'seguridad')" aria-pressed="false">🔐 Seguridad</button>
+  <button class="cat-btn" onclick="filterCat(this,'emprendimiento')" aria-pressed="false">🚀 Emprendimiento</button>
+  <button class="cat-btn" onclick="filterCat(this,'retiro')" aria-pressed="false">🌅 Retiro</button>
+</nav>
+
+<!-- FEATURED -->
+<section class="featured-section" aria-labelledby="featured-title">
+  <h2 id="featured-title" style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:rgba(240,239,232,0.4);letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;">Destacado</h2>
+  <div class="featured-grid">
+    <div class="featured-card" onclick="openArticle('regla50')" role="button" tabindex="0" aria-label="Leer artículo: La regla del 50/30/20" onkeypress="if(event.key==='Enter')openArticle('regla50')">
+      <span class="article-category">💰 Ahorro · Lectura esencial</span>
+      <h3 class="article-title">La regla del 50/30/20 que los millonarios aplican desde los 25 años (y que nadie te enseñó en el colegio)</h3>
+      <p class="article-excerpt">El secreto mejor guardado de las finanzas personales no es ningún secreto: es matemática simple aplicada con disciplina. Descubre cómo dividir cualquier ingreso para construir riqueza, sin sacrificar tu calidad de vida hoy.</p>
+      <div class="article-meta">
+        <div class="article-meta-avatar" aria-hidden="true">MR</div>
+        <span>María Rodríguez · Economista</span>
+        <span class="article-read-time">8 min de lectura</span>
+        <span>12 mayo 2026</span>
+      </div>
+    </div>
+    <div class="side-cards">
+      <div class="side-card" onclick="openArticle('interesCompuesto')" role="button" tabindex="0" aria-label="Leer artículo sobre interés compuesto" onkeypress="if(event.key==='Enter')openArticle('interesCompuesto')">
+        <span class="article-category">📈 Inversión</span>
+        <h3 class="article-title">El interés compuesto: por qué Einstein lo llamó la octava maravilla del mundo</h3>
+        <p class="article-excerpt">Un peso ahorrado a los 25 vale 32 veces más que uno ahorrado a los 45. Los números no mienten.</p>
+        <div class="article-meta">
+          <div class="article-meta-avatar" aria-hidden="true">JG</div>
+          <span>Jorge Gómez</span>
+          <span class="article-read-time">5 min</span>
+        </div>
+      </div>
+      <div class="side-card" onclick="openArticle('deudaBuena')" role="button" tabindex="0" aria-label="Leer artículo sobre deuda buena y mala" onkeypress="if(event.key==='Enter')openArticle('deudaBuena')">
+        <span class="article-category">💳 Crédito</span>
+        <h3 class="article-title">Deuda buena vs. deuda mala: cómo usar el crédito como palanca y no como trampa</h3>
+        <p class="article-excerpt">No toda deuda es mala. La diferencia está en saber cuándo el crédito trabaja para ti y cuándo te esclaviza.</p>
+        <div class="article-meta">
+          <div class="article-meta-avatar" aria-hidden="true">CP</div>
+          <span>Carlos Pinto</span>
+          <span class="article-read-time">6 min</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALL ARTICLES -->
+<section class="articles-section" aria-labelledby="all-articles-title">
+  <h2 class="articles-section-title" id="all-articles-title">Todos los artículos</h2>
+  <div class="articles-grid" id="articles-grid" role="list">
+
+    <article class="article-card" data-cat="seguridad" onclick="openArticle('phishing')" role="listitem button" tabindex="0" aria-label="Leer artículo sobre phishing bancario" onkeypress="if(event.key==='Enter')openArticle('phishing')">
+      <span class="article-category">🔐 Seguridad</span>
+      <h3 class="article-title">Cómo identificar un intento de phishing bancario antes de que sea demasiado tarde</h3>
+      <div class="article-tag-strip"><span class="article-tag">Fraude</span><span class="article-tag">Contraseñas</span><span class="article-tag">Seguridad digital</span></div>
+      <p class="article-excerpt">Los ciberdelincuentes se vuelven más sofisticados cada día. Estas son las 7 señales de alerta que debes conocer y los pasos exactos para proteger tu cuenta.</p>
+      <div class="article-meta"><div class="article-meta-avatar" aria-hidden="true">AS</div><span>Ana Suárez</span><span class="article-read-time">7 min</span></div>
+    </article>
+
+    <article class="article-card" data-cat="inversion" onclick="openArticle('cdtVsAhorro')" role="listitem button" tabindex="0" aria-label="Leer artículo CDT vs cuenta de ahorro" onkeypress="if(event.key==='Enter')openArticle('cdtVsAhorro')">
+      <span class="article-category">📈 Inversión</span>
+      <h3 class="article-title">CDT vs. cuenta de ahorro: ¿dónde poner el dinero que no vas a tocar pronto?</h3>
+      <div class="article-tag-strip"><span class="article-tag">CDT</span><span class="article-tag">Rentabilidad</span><span class="article-tag">Riesgo</span></div>
+      <p class="article-excerpt">Una comparación honesta y sin tecnicismos para que elijas el instrumento que mejor se adapta a tu situación financiera actual.</p>
+      <div class="article-meta"><div class="article-meta-avatar" aria-hidden="true">LT</div><span>Laura Torres</span><span class="article-read-time">9 min</span></div>
+    </article>
+
+    <article class="article-card" data-cat="emprendimiento" onclick="openArticle('flujoEfectivo')" role="listitem button" tabindex="0" aria-label="Leer artículo sobre flujo de efectivo" onkeypress="if(event.key==='Enter')openArticle('flujoEfectivo')">
+      <span class="article-category">🚀 Emprendimiento</span>
+      <h3 class="article-title">Por qué el 80% de los negocios quiebran por problemas de flujo de efectivo (y cómo evitarlo)</h3>
+      <div class="article-tag-strip"><span class="article-tag">Pymes</span><span class="article-tag">Contabilidad</span><span class="article-tag">Financiamiento</span></div>
+      <p class="article-excerpt">Tener ventas no significa tener dinero. Aprende a gestionar el flujo de caja de tu negocio con herramientas prácticas y plantillas listas para usar.</p>
+      <div class="article-meta"><div class="article-meta-avatar" aria-hidden="true">RM</div><span>Ricardo Mora</span><span class="article-read-time">11 min</span></div>
+    </article>
+
+    <article class="article-card" data-cat="retiro" onclick="openArticle('pensionado')" role="listitem button" tabindex="0" aria-label="Leer artículo sobre pensión en Colombia" onkeypress="if(event.key==='Enter')openArticle('pensionado')">
+      <span class="article-category">🌅 Retiro</span>
+      <h3 class="article-title">La guía definitiva para pensionarte bien en Colombia: lo que nadie te dijo sobre AFP y Colpensiones</h3>
+      <div class="article-tag-strip"><span class="article-tag">Pensión</span><span class="article-tag">AFP</span><span class="article-tag">Colpensiones</span></div>
+      <p class="article-excerpt">El sistema pensional colombiano es complejo, pero elegir mal puede costarte millones. Esta guía te explica todo sin rodeos para que decidas con información.</p>
+      <div class="article-meta"><div class="article-meta-avatar" aria-hidden="true">BV</div><span>Beatriz Villa</span><span class="article-read-time">13 min</span></div>
+    </article>
+
+    <article class="article-card" data-cat="ahorro" onclick="openArticle('fondoEmergencia')" role="listitem button" tabindex="0" aria-label="Leer artículo sobre fondo de emergencia" onkeypress="if(event.key==='Enter')openArticle('fondoEmergencia')">
+      <span class="article-category">💰 Ahorro</span>
+      <h3 class="article-title">El fondo de emergencia: la única regla financiera que puede salvarte de la quiebra personal</h3>
+      <div class="article-tag-strip"><span class="article-tag">Emergencias</span><span class="article-tag">Liquidez</span><span class="article-tag">Disciplina</span></div>
+      <p class="article-excerpt">No es pesimismo, es preparación. Tener 3 a 6 meses de gastos en reserva es la diferencia entre un contratiempo y una catástrofe. Cómo construirlo paso a paso.</p>
+      <div class="article-meta"><div class="article-meta-avatar" aria-hidden="true">SC</div><span>Sandra Cano</span><span class="article-read-time">6 min</span></div>
+    </article>
+
+    <article class="article-card" data-cat="credito" onclick="openArticle('scoreCredito')" role="listitem button" tabindex="0" aria-label="Leer artículo sobre score de crédito" onkeypress="if(event.key==='Enter')openArticle('scoreCredito')">
+      <span class="article-category">💳 Crédito</span>
+      <h3 class="article-title">Tu score crediticio: qué es, cómo funciona y los 5 hábitos que lo destruyen sin que lo sepas</h3>
+      <div class="article-tag-strip"><span class="article-tag">DataCrédito</span><span class="article-tag">Historial</span><span class="article-tag">Score</span></div>
+      <p class="article-excerpt">Una calificación crediticia baja puede costarte hasta 3 puntos porcentuales más en tus préstamos. Descubre los errores más comunes y cómo repararlos.</p>
+      <div class="article-meta"><div class="article-meta-avatar" aria-hidden="true">OF</div><span>Oscar Fonseca</span><span class="article-read-time">8 min</span></div>
+    </article>
+
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter" role="complementary" aria-label="Suscripción al boletín">
+  <h2>Finanzas inteligentes,<br/>directo a tu correo.</h2>
+  <p>Cada domingo: un análisis, una estrategia, una herramienta. Sin spam, sin relleno, sin letra pequeña.</p>
+  <form class="newsletter-form" onsubmit="handleNewsletter(event)" aria-label="Formulario de suscripción">
+    <input type="email" class="newsletter-input" placeholder="tucorreo@email.com" required aria-label="Correo electrónico para suscripción" />
+    <button type="submit" class="btn-accent">Suscribirme →</button>
+  </form>
+  <div id="newsletter-ok" style="display:none;margin-top:16px;font-size:14px;color:var(--accent);" role="status" aria-live="polite">✅ ¡Perfecto! Te enviamos tu primera edición este domingo.</div>
+</div>
+
+<!-- FOOTER -->
+<footer class="blog-footer" role="contentinfo">
+  <p>© 2026 Banco Jn S.A. · Vigilado Superintendencia Financiera de Colombia</p>
+  <a href="index.html" style="color:var(--accent);text-decoration:none;font-size:13px;">← Volver al banco</a>
+</footer>
+
+<!-- MODAL ARTÍCULO -->
+<div id="article-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-article-title">
+  <div class="modal-article">
+    <button class="modal-close" onclick="closeArticle()" aria-label="Cerrar artículo">✕</button>
+    <div id="modal-article-content"></div>
+  </div>
+</div>
+
+<script>
+  const articles = {
+    regla50: {
+      cat: '💰 Ahorro · Lectura esencial',
+      title: 'La regla del 50/30/20 que los millonarios aplican desde los 25 años',
+      author: 'María Rodríguez · Economista en Banco Jn',
+      date: '12 mayo 2026',
+      readTime: '8 min de lectura',
+      body: `
+        <h3>¿Qué es la regla del 50/30/20?</h3>
+        <p>Es un marco de presupuesto personal popularizado por la senadora Elizabeth Warren en su libro "All Your Worth". La idea es simple: divide tu ingreso neto mensual en tres grandes bloques y asigna porcentajes máximos a cada uno.</p>
+        <div class="highlight-box"><p>✦ 50% para necesidades · 30% para deseos · 20% para ahorro e inversión</p></div>
+        <h3>El 50%: lo que necesitas para vivir</h3>
+        <p>Este bloque cubre todo lo esencial: arriendo o cuota de vivienda, servicios públicos, mercado, transporte al trabajo, seguro médico y deudas mínimas de obligaciones ya adquiridas. Si este bloque supera el 50%, tu prioridad número uno debe ser reducirlo — ya sea buscando mejor vivienda, refinanciando deudas o aumentando ingresos.</p>
+        <h3>El 30%: lo que disfrutas</h3>
+        <p>Restaurantes, ropa no básica, suscripciones de entretenimiento, viajes, hobbies. Aquí entra todo lo que mejora la calidad de vida pero que, técnicamente, podrías no tener. No se trata de eliminar el gozo — se trata de ponerle un techo claro para que no devore tu futuro.</p>
+        <h3>El 20%: tu yo del futuro</h3>
+        <p>Este es el bloque que construye libertad: fondo de emergencia, pago acelerado de deudas de alto interés, aportes voluntarios a pensión, CDTs, acciones, fondos de inversión. Con ingresos de $4.000.000, hablamos de $800.000 mensuales. En 10 años, con un rendimiento del 8% E.A., esos $800.000 mensuales se convierten en más de $140 millones.</p>
+        <ul>
+          <li>Automatiza el ahorro: configura un débito automático el mismo día que recibes tu sueldo</li>
+          <li>Empieza con el 10% si el 20% se siente imposible, y aumenta cada 3 meses</li>
+          <li>Usa la cuenta Jn+ para que tu ahorro genere 4.2% E.A. desde el primer peso</li>
+          <li>Revisa el presupuesto cada trimestre y ajusta según cambios en ingresos o gastos</li>
+        </ul>
+        <h3>La trampa más común</h3>
+        <p>La mayoría de personas gasta primero y ahorra lo que "sobra". El problema es que casi nunca sobra nada. La regla del 50/30/20 invierte la ecuación: ahorras primero, como si fuera una obligación ineludible, y con lo restante cubres necesidades y deseos. Ese simple cambio de orden transforma financieramente a quien lo aplica.</p>
+      `
+    },
+    interesCompuesto: {
+      cat: '📈 Inversión',
+      title: 'El interés compuesto: por qué Einstein lo llamó la octava maravilla del mundo',
+      author: 'Jorge Gómez · Analista de Inversiones',
+      date: '8 mayo 2026',
+      readTime: '5 min de lectura',
+      body: `
+        <h3>La fórmula que lo cambia todo</h3>
+        <p>El interés compuesto es el proceso mediante el cual los rendimientos generados por una inversión se reinvierten automáticamente, generando a su vez nuevos rendimientos. En términos simples: tus ganancias también ganan.</p>
+        <div class="highlight-box"><p>✦ Capital × (1 + tasa)^años = Valor futuro. A 4.2% E.A., $1.000.000 se convierte en $2.270.000 en 20 años sin aportar un peso más.</p></div>
+        <h3>El poder del tiempo sobre el dinero</h3>
+        <p>Imagina dos personas: Camila empieza a invertir $300.000 mensuales a los 25 años y para a los 35. Felipe empieza a los 35 y invierte hasta los 65. Al llegar a los 65, con la misma tasa del 8% E.A., Camila tiene más dinero que Felipe — aunque solo invirtió durante 10 años y Felipe lo hizo por 30.</p>
+        <p>Esto no es magia: es la exponencialidad trabajando a favor de quien empieza temprano. Cada año que esperas en comenzar a invertir tiene un costo de oportunidad enorme que rara vez se visualiza.</p>
+        <h3>Cómo aprovecharlo con Banco Jn</h3>
+        <p>La cuenta de ahorro Jn+ abona rendimientos cada semana directamente a tu cuenta. Esos rendimientos pasan a formar parte del capital, sobre el cual se calculan los siguientes rendimientos. Es interés compuesto automático, sin que tengas que hacer nada. Cada domingo, tu dinero creció un poco más.</p>
+      `
+    },
+    deudaBuena: {
+      cat: '💳 Crédito',
+      title: 'Deuda buena vs. deuda mala: cómo usar el crédito como palanca',
+      author: 'Carlos Pinto · Especialista en Crédito',
+      date: '5 mayo 2026',
+      readTime: '6 min de lectura',
+      body: `
+        <h3>No toda deuda es igual</h3>
+        <p>La deuda buena es aquella que, al adquirirla, genera un activo o ingreso que supera su costo. Un crédito hipotecario para una propiedad que valoriza, o un crédito empresarial para comprar maquinaria que triplica la producción, son ejemplos de deuda inteligente. La deuda mala, en cambio, financia consumo sin retorno: electrodomésticos a 24 cuotas o vacaciones en tarjeta de crédito rotativa.</p>
+        <div class="highlight-box"><p>✦ Regla de oro: si la tasa del crédito es menor a la rentabilidad esperada del activo que financia, es deuda buena. Si no, es deuda que te empobrece.</p></div>
+        <h3>La tarjeta de crédito: ángel o demonio</h3>
+        <p>Una tarjeta usada inteligentemente — pagada en su totalidad cada mes — es una herramienta de cashback, protección al consumidor y construcción de historial crediticio. Usada como extensión del sueldo, con saldo rotativo al 2.5% mensual (equivalente al 34% E.A.), es la trampa financiera más costosa del mercado colombiano.</p>
+        <ul>
+          <li>Nunca pagues solo el mínimo de tu tarjeta de crédito</li>
+          <li>Usa la tarjeta para lo que ya ibas a pagar de contado</li>
+          <li>Aprovecha el cashback del 5% de Jn Flex en compras online</li>
+          <li>Revisa tu estado de cuenta cada semana para detectar gastos hormiga</li>
+        </ul>
+      `
+    },
+    phishing: {
+      cat: '🔐 Seguridad',
+      title: 'Cómo identificar un intento de phishing bancario',
+      author: 'Ana Suárez · Especialista en Ciberseguridad',
+      date: '20 mayo 2026',
+      readTime: '7 min de lectura',
+      body: `
+        <h3>¿Qué es el phishing bancario?</h3>
+        <p>El phishing es una técnica de ingeniería social en la que los atacantes se hacen pasar por entidades legítimas — como tu banco — para robarte contraseñas, números de tarjeta o códigos de verificación. En 2025, representó el 68% de los fraudes financieros digitales en Colombia.</p>
+        <div class="highlight-box"><p>⚠️ Banco Jn NUNCA te pedirá tu contraseña, PIN o código OTP por teléfono, email o WhatsApp. Nunca.</p></div>
+        <h3>Las 7 señales de alerta</h3>
+        <ul>
+          <li><strong>Urgencia artificial:</strong> "Tu cuenta será bloqueada en 24 horas si no actúas ahora"</li>
+          <li><strong>Remitente sospechoso:</strong> el email viene de bancojn-colombia.net en lugar de @bancojn.com.co</li>
+          <li><strong>Errores ortográficos:</strong> los bancos reales revisan sus comunicaciones</li>
+          <li><strong>Links que no coinciden:</strong> al pasar el cursor sobre el enlace, la URL no es del banco</li>
+          <li><strong>Solicitud de datos sensibles:</strong> contraseñas, CVV o preguntas de seguridad por correo</li>
+          <li><strong>Premios inesperados:</strong> "¡Ganaste! Ingresa tus datos para reclamar tu premio"</li>
+          <li><strong>Adjuntos sospechosos:</strong> archivos .exe o .zip en correos del banco</li>
+        </ul>
+        <h3>Qué hacer si recibes un intento de phishing</h3>
+        <p>No hagas clic en ningún enlace. Reenvía el correo a seguridadjn@bancojn.com.co y reporta el número si es por WhatsApp. Cambia tu contraseña inmediatamente desde la app oficial y activa la verificación en dos pasos si aún no lo has hecho.</p>
+      `
+    },
+    cdtVsAhorro: {
+      cat: '📈 Inversión',
+      title: 'CDT vs. cuenta de ahorro: ¿dónde poner el dinero que no vas a tocar?',
+      author: 'Laura Torres · Asesora de Inversiones',
+      date: '18 mayo 2026',
+      readTime: '9 min de lectura',
+      body: `
+        <h3>Dos herramientas, propósitos distintos</h3>
+        <p>La cuenta de ahorro es un instrumento de liquidez: puedes sacar el dinero cuando quieras sin penalidad. El CDT (Certificado de Depósito a Término) es un compromiso de tiempo a cambio de una tasa más alta: accedes al dinero solo cuando vence el plazo pactado.</p>
+        <div class="highlight-box"><p>✦ Regla práctica: tu fondo de emergencia siempre en cuenta de ahorro. El excedente que no tocarás en 90+ días, en CDT.</p></div>
+        <h3>¿Cuándo prefiero un CDT?</h3>
+        <p>Si tienes un capital que definitivamente no necesitarás por 90, 180 o 365 días, un CDT puede ofrecerte tasas entre 0.5 y 1.5 puntos porcentuales más que una cuenta de ahorro tradicional. El sacrificio de liquidez se compensa con mayor rendimiento. Los CDTs en Banco Jn están disponibles desde $500.000 y los rendimientos se pueden recibir periódicamente o al vencimiento.</p>
+        <h3>La trampa de la tasa aparente</h3>
+        <p>Siempre compara en tasas E.A. (Efectiva Anual), nunca en tasa nominal. Una tasa del 1.1% mensual parece modesta, pero equivale a un 14.03% E.A. — muy superior al 4.2% E.A. de una cuenta de ahorro. Sin embargo, ese diferencial se justifica únicamente si puedes inmovilizar el capital sin afectar tu liquidez diaria.</p>
+      `
+    },
+    flujoEfectivo: {
+      cat: '🚀 Emprendimiento',
+      title: 'Por qué el 80% de los negocios quiebran por problemas de flujo de efectivo',
+      author: 'Ricardo Mora · Asesor Empresarial',
+      date: '15 mayo 2026',
+      readTime: '11 min de lectura',
+      body: `
+        <h3>Rentabilidad no es lo mismo que liquidez</h3>
+        <p>Un negocio puede ser perfectamente rentable en papel y aun así quebrar. Esto ocurre cuando las entradas de efectivo (cobros a clientes) no coinciden en el tiempo con las salidas (pago a proveedores, nómina, arriendo). A este desajuste temporal se le llama brecha de liquidez, y es la causa de muerte de miles de pymes cada año.</p>
+        <div class="highlight-box"><p>✦ Ejemplo real: vendes $50M en enero pero cobras en 90 días. Mientras tanto, tu nómina de febrero no puede esperar.</p></div>
+        <h3>Las 4 herramientas básicas de control de efectivo</h3>
+        <ul>
+          <li><strong>Flujo de caja proyectado:</strong> anticipa semana a semana cuánto entra y cuánto sale durante los próximos 13 semanas</li>
+          <li><strong>Ciclo de conversión de efectivo:</strong> mide cuántos días pasan desde que pagas tus insumos hasta que cobras tu venta</li>
+          <li><strong>Línea de crédito preventiva:</strong> solicítala cuando no la necesitas; es infinitamente más fácil que pedirla en crisis</li>
+          <li><strong>Política de cobro rigurosa:</strong> define plazos, aplica intereses por mora y revisa semanalmente la cartera vencida</li>
+        </ul>
+        <h3>Cómo puede ayudarte Banco Jn Empresas</h3>
+        <p>La cuenta corriente empresarial Jn incluye herramientas de análisis de flujo integradas, alertas automáticas de saldo mínimo y acceso a una línea de crédito rotativa para cubrir brechas de liquidez puntuales sin comprometer activos. Habla con un asesor empresarial Jn hoy.</p>
+      `
+    },
+    pensionado: {
+      cat: '🌅 Retiro',
+      title: 'La guía definitiva para pensionarte bien en Colombia',
+      author: 'Beatriz Villa · Especialista en Seguridad Social',
+      date: '10 mayo 2026',
+      readTime: '13 min de lectura',
+      body: `
+        <h3>El sistema de dos pilares</h3>
+        <p>Colombia tiene dos regímenes pensionales paralelos: Colpensiones (régimen de prima media, administrado por el Estado) y las AFP —Porvenir, Protección, Colfondos, Old Mutual— (régimen de ahorro individual). Elegir entre uno y otro puede significar una diferencia de decenas de millones de pesos al momento de pensionarte.</p>
+        <div class="highlight-box"><p>✦ Clave: la Reforma Pensional 2024 cambia las reglas del juego. Si ganas menos de 2.3 SMMLV, el pilar solidario puede beneficiarte significativamente.</p></div>
+        <h3>¿Colpensiones o AFP?</h3>
+        <p>Colpensiones suele beneficiar a quienes tienen pocos ahorros acumulados pero muchos años de cotización, y a quienes ganan salarios medios y bajos. Las AFP favorecen a quienes inician a cotizar jóvenes, tienen ingresos altos y capacidad de hacer aportes voluntarios adicionales. No hay una respuesta universal — depende de tu historia laboral específica.</p>
+        <h3>El aporte voluntario: la palanca que pocos usan</h3>
+        <p>Los aportes voluntarios a pensión tienen beneficios tributarios significativos: puedes deducir hasta el 25% de tu renta laboral (con topes) en la declaración de renta. Además, en una AFP, esos aportes voluntarios ingresan a tu cuenta individual y se valorizan con la rentabilidad del fondo. Es una de las mejores estrategias de ahorro fiscal disponibles para personas naturales en Colombia.</p>
+      `
+    },
+    fondoEmergencia: {
+      cat: '💰 Ahorro',
+      title: 'El fondo de emergencia: la única regla financiera que puede salvarte',
+      author: 'Sandra Cano · Asesora Financiera Personal',
+      date: '3 mayo 2026',
+      readTime: '6 min de lectura',
+      body: `
+        <h3>¿Qué es y para qué sirve?</h3>
+        <p>Un fondo de emergencia es una reserva de dinero líquido — disponible en menos de 24 horas — destinada exclusivamente a cubrir gastos imprevistos graves: pérdida del empleo, enfermedad grave, daño mayor en el vehículo o vivienda. No es para el viaje que no planeaste ni para el televisor en promoción.</p>
+        <div class="highlight-box"><p>✦ Meta mínima: 3 meses de gastos totales. Meta ideal: 6 meses. Con un gasto mensual de $2.500.000, tu fondo debe ser entre $7.5M y $15M.</p></div>
+        <h3>Por qué el 73% de colombianos no tiene uno</h3>
+        <p>No es falta de disciplina, es falta de estructura. Cuando el ahorro es voluntario y flexible, siempre hay una "razón válida" para usarlo. La solución es crear una cuenta separada — idealmente etiquetada mentalmente como "intocable" — y automatizar el aporte mensual desde el día del pago de nómina.</p>
+        <h3>Cómo construirlo paso a paso con Jn+</h3>
+        <ul>
+          <li>Abre una cuenta Jn+ separada y etiquétala "Emergencias"</li>
+          <li>Configura un débito automático del 10% de tu ingreso neto el día de pago</li>
+          <li>No instales la tarjeta débito de esa cuenta en tu billetera digital</li>
+          <li>Revisa el avance cada 3 meses y celebra cada hito alcanzado</li>
+          <li>Una vez completado, redirige ese 10% a inversión</li>
+        </ul>
+      `
+    },
+    scoreCredito: {
+      cat: '💳 Crédito',
+      title: 'Tu score crediticio: qué es, cómo funciona y los 5 hábitos que lo destruyen',
+      author: 'Oscar Fonseca · Especialista en Riesgo',
+      date: '1 mayo 2026',
+      readTime: '8 min de lectura',
+      body: `
+        <h3>¿Qué es el score crediticio?</h3>
+        <p>Es una puntuación entre 150 y 950 puntos que las centrales de riesgo (DataCrédito Experian y TransUnion) calculan automáticamente basándose en tu historial de pagos. Determina si el banco te prestará dinero y a qué tasa. Con score bajo, puedes pagar hasta 8 puntos porcentuales más de interés anual.</p>
+        <div class="highlight-box"><p>✦ Score sobre 750 = acceso a tasas preferenciales. Score bajo 500 = acceso restringido y tasas máximas de usura.</p></div>
+        <h3>Los 5 hábitos que destruyen tu score</h3>
+        <ul>
+          <li><strong>Pagar tarde:</strong> un solo retraso mayor a 30 días puede bajar tu score hasta 80 puntos y permanecer en tu historial 4 años</li>
+          <li><strong>Usar más del 70% del cupo de tarjeta:</strong> el nivel de utilización del crédito es el segundo factor más importante en el score</li>
+          <li><strong>Cancelar tarjetas antiguas:</strong> elimina historial crediticio valioso y reduce tu cupo total disponible</li>
+          <li><strong>Solicitar muchos créditos en poco tiempo:</strong> cada consulta "dura" reduce el score temporalmente</li>
+          <li><strong>Ser fiador o codeudor de alguien que no paga:</strong> su mora se refleja en tu historial exactamente igual que si fuera tuya</li>
+        </ul>
+        <h3>Cómo repararlo</h3>
+        <p>No hay atajos legales para mejorar el score de la noche a la mañana. El camino es sistemático: paga puntualmente todas tus obligaciones, reduce el saldo de tus tarjetas, mantén cuentas antiguas abiertas aunque no las uses, y monitorea tu historial mensualmente en la app de DataCrédito para detectar errores que puedas impugnar.</p>
+      `
+    }
+  };
+
+  function openArticle(id) {
+    const a = articles[id];
+    if (!a) return;
+    const content = `
+      <div class="modal-article-cat">${a.cat}</div>
+      <h2 id="modal-article-title">${a.title}</h2>
+      <div class="modal-article-meta">
+        <div class="article-meta-avatar" aria-hidden="true">${a.author.substring(0,2).toUpperCase()}</div>
+        <span>${a.author}</span>
+        <span>${a.readTime}</span>
+        <span>${a.date}</span>
+      </div>
+      <div class="modal-article-body">${a.body}</div>
+    `;
+    document.getElementById('modal-article-content').innerHTML = content;
+    document.getElementById('article-modal').classList.add('open');
+    document.querySelector('.modal-close').focus();
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeArticle() {
+    document.getElementById('article-modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('article-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeArticle();
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeArticle();
+  });
+
+  function filterCat(btn, cat) {
+    document.querySelectorAll('.cat-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
+    btn.classList.add('active'); btn.setAttribute('aria-pressed','true');
+    document.querySelectorAll('#articles-grid .article-card').forEach(card => {
+      if (cat === 'todos' || card.dataset.cat === cat) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  function handleNewsletter(e) {
+    e.preventDefault();
+    document.getElementById('newsletter-ok').style.display = 'block';
+    e.target.reset();
+  }
+</script>
+</body>
+</html>
